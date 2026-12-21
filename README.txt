@@ -116,3 +116,6 @@ Nové údaje: workHoursMonth, showWorkHours, wishPauseHours, autoCapture, notBou
 - Jemné doladenie pôvodného vzhľadu:
   - rámiky kariet, nadpis „Tvoj mesiac“, štítok „Citát dňa“;
   - zaoblené prepínače, matná horná a spodná lišta, viac miesta medzi sekciami.
+- Obsahové prečistenie:
+  - Domov: Zostatok a Koniec mesiaca sú pod „Detaily“, logo z karty preč.
+  - Prehľad: tlačidlo Týždeň preč (je v menu); TOP kategórie, zmeny, prečo míňam, vývoj a inflácia sú pod „Ďalšie analýzy“; skóre ukazuje 1 tip.
