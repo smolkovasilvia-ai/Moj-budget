@@ -38,3 +38,11 @@ v15.2:
 - CSV: fixné a odložené položky, podkategória, mood, výlet; oddeľovač ; a desatinná čiarka
 
 Detská appka „Mami, nudím sa!“ je v priečinku mami/.
+
+v16 — nový vzhľad (všetky funkcie a dáta zachované, kľúč mb-v8 bez zmeny):
+- nové spodné menu: Domov · Prehľad · + · Ciele · Profil
+- Domov: „Dnes môžeš minúť“, kategórie ako dlaždice s krúžkami, fixné výdavky zbalené, séria dní bez výdavku
+- nový výdavok: veľká suma, kategórie ako ikony, detaily pod „Viac možností“
+- Prehľad: kompaktné záložky, „Vedela si, že…“ karty
+- Ciele: Wishlist, Výzvy (vyzdvihnutie XP jedným ťuknutím) a Výlety na jednom mieste
+- Profil: nastavenia rozdelené do podstránok
