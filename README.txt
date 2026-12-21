@@ -1,3 +1,4 @@
+WORK QUEEN (predtým Work Bitch)
 WORK BITCH v15 FINAL — TRAVEL HUB
 
 Nahraj všetkých 7 súborov priamo do koreňa GitHub repozitára a nahraď nimi staré.
@@ -95,3 +96,8 @@ Nové údaje: workHoursMonth, showWorkHours, wishPauseHours, autoCapture, notBou
   - Pozdrav s jedným krúžkom „Dnes“; rad stories je presunutý do menu.
   - Kompaktný citát, skrytá textová hláška v hlavnej karte.
   - Výplata ako čip, preteky s mesiacom s krátkym štítkom.
+
+=== v22 ===
+- Premenované na Work Queen: názov na ploche, manifest, hlavička, PDF, obrázky na zdieľanie, súbory exportu.
+- Ikony premenované na icon-queen-192/512.png, aby si ich telefóny načítali nanovo. Cache SW: work-queen-v24.
+- Údaje ostávajú v mb-v8, nič sa nestratí.
