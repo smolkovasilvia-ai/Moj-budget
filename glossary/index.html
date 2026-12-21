@@ -1,3 +1,5 @@
+<!doctype html>
+<html lang="sk">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Glossary</title>
@@ -6,6 +8,10 @@
 <meta name="theme-color" content="#b8103f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Glossary">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -731,7 +737,8 @@ async function seed(){const t=today(),d=n=>addDays(t,-n);const C=[],V=[];
 
 /* ---------- boot ---------- */
 async function load(){S.clients=await DB.all('clients');S.visits=await DB.all('visits');const m=await DB.get('meta','settings');S.set=Object.assign(defSet(),m||{});S.set.tpl=Object.assign(clone(DEF_TPL),S.set.tpl||{});reindex();return !!m}
-async function start(){await DB.open();const had=await load();if(!had){await saveSet();await seed()}render();if(S.set.pinHash)showLock()}
+async function start(){try{if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+ await DB.open();const had=await load();if(!had){await saveSet();await seed()}render();if(S.set.pinHash)showLock()}
 start().catch(e=>{$('#main').innerHTML=`<div class="alertbar"><div><b>Glossary sa nepodarilo spustiť</b>${esc(e.message)}</div></div>`});
 }
 </script>
