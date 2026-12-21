@@ -84,3 +84,14 @@ Nové údaje: workHoursMonth, showWorkHours, wishPauseHours, autoCapture, notBou
 - Preteky s mesiacom: koľko mesiaca ubehlo vs. koľko rozpočtu je minuté, s vtipným komentárom.
 - Hlavný údaj na Domove je pomenovaný podľa tónu.
 - Nové údaje: userName, storySeen (kľúč mb-v8 nezmenený).
+
+=== v21 ===
+- Bočné menu (☰ vľavo hore):
+  - SOS nákup a Dnešná dávka.
+  - Prehľad (Súhrn, Kalendár, Výdavky, Tagy, Wrapped, Týždeň).
+  - Ciele, Istota, Pár.
+  - Všetky stránky Profilu.
+- Čistejší Domov:
+  - Pozdrav s jedným krúžkom „Dnes“; rad stories je presunutý do menu.
+  - Kompaktný citát, skrytá textová hláška v hlavnej karte.
+  - Výplata ako čip, preteky s mesiacom s krátkym štítkom.
