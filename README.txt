@@ -75,3 +75,12 @@ Nové údaje: workHoursMonth, showWorkHours, wishPauseHours, autoCapture, notBou
 - Prehľad: 📈 Moja inflácia (posledné 3 mesiace vs. pred rokom alebo predošlý štvrťrok; kategórie aj opakované nákupy).
 - 🗓️ Týždenné zhrnutie: automaticky v prvý deň nového týždňa (vypínateľné v Chytrých funkciách), aj tlačidlo v Prehľade.
 - Nové údaje: couple, weeklyAuto, lastWeekly (kľúč mb-v8 nezmenený).
+
+=== v20 ===
+- Nový Domov: osobný pozdrav podľa dennej doby a dňa (výplata, piatok, pondelok, koniec mesiaca). Na meno sa ťukne.
+- Stories ako na Instagrame: Dnes, Týždeň, Skóre, Výzvy, Wishlist, Istota, Pár, SOS.
+- „Dnes“ = celoobrazovkový príbeh: citát, tip dňa, tvoj deň, tvoj cieľ.
+- Citát dňa podľa tónu (Sweet/Boss/Bitch) – ďalší citát, poslať kamoške.
+- Preteky s mesiacom: koľko mesiaca ubehlo vs. koľko rozpočtu je minuté, s vtipným komentárom.
+- Hlavný údaj na Domove je pomenovaný podľa tónu.
+- Nové údaje: userName, storySeen (kľúč mb-v8 nezmenený).
