@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff8f1">
+  <meta name="description" content="Mami, nudím sa! – chytrý pomocník na screen-free aktivity pre deti 2–8 rokov.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Mami, nudím sa!">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Mami, nudím sa! – Verzia 3</title>
+</head>
+<body>
+<a class="skip-link" href="#main">Preskočiť na obsah</a>
+<div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="app-shell">
+<header class="topbar">
+  <button class="brand" data-view="home" aria-label="Domov"><span class="brand-mark">✦</span><span><strong>Mami, nudím sa!</strong><small>nápad na hru za pár sekúnd</small></span></button>
+  <div class="top-actions"><button class="profile-pill" id="profileQuick"><span id="profileAvatar">🦊</span><b id="topProfileName">Dieťa</b></button></div>
+</header>
+<main id="main" tabindex="-1">
+<section class="view active" id="homeView">
+  <section class="hero-card reveal">
+    <div class="hero-copy"><span class="eyebrow">MAMI MODE</span><h1>Čo vám dnes <em>sadne?</em></h1><p>Stačia dve odpovede. Zvyšok vyriešime.</p></div>
+    <div class="mini-profile" id="activeProfileStrip"><span class="avatar" id="activeAvatar">🦊</span><div><b id="activeName">Dieťa</b><small id="activeAge">4 roky</small></div><button class="tiny-btn" id="switchChildBtn">Zmeniť</button></div>
+    <div class="energy-grid">
+      <div class="question-block"><label>Dieťa</label><div class="emoji-choice" id="childEnergy"><button data-value="calm"><span>😴</span><b>Kľud</b></button><button data-value="normal" class="active"><span>🙂</span><b>Pohoda</b></button><button data-value="hyper"><span>🤯</span><b>Hyper</b></button></div></div>
+      <div class="question-block"><label>Ty</label><div class="emoji-choice parent" id="parentEnergy"><button data-value="zero"><span>🪫</span><b>Zachráň ma</b></button><button data-value="normal" class="active"><span>🙂</span><b>Zvládam</b></button><button data-value="high"><span>⚡</span><b>Ideme!</b></button></div></div>
+    </div>
+    <button class="mega-cta" id="rescueBtn"><span class="cta-icon">✨</span><span><b>VYMYSLI NÁM HRU</b><small>najlepšia zhoda pre túto chvíľu</small></span><span class="arrow">→</span></button>
+    <button class="link-btn" id="openFineTune">Upraviť výber</button>
+  </section>
+
+  <section class="section quick-rescue reveal delay-1">
+    <div class="section-head"><div><span class="eyebrow">RÝCHLA ZÁCHRANA</span><h2>Čo práve riešiš?</h2></div><button class="text-action" id="moreSituationsBtn">Viac</button></div>
+    <div class="situation-grid compact" id="situationGrid">
+      <button class="situation" data-mode="quiet"><span>☕</span><b>Chcem pokoj</b></button>
+      <button class="situation" data-mode="energy"><span>⚡</span><b>Vybiť energiu</b></button>
+      <button class="situation" data-mode="rain"><span>🌧️</span><b>Prší</b></button>
+      <button class="situation" data-mode="travel"><span>🚗</span><b>Cestujeme</b></button>
+      <button class="situation extra" data-mode="restaurant"><span>🍽️</span><b>Čakáme</b></button>
+      <button class="situation extra" data-mode="cook"><span>🍳</span><b>Varím</b></button>
+      <button class="situation extra" data-mode="phone"><span>☎️</span><b>Telefonujem</b></button>
+      <button class="situation extra" data-mode="nothing"><span>🙌</span><b>Nemáme nič</b></button>
+      <button class="situation extra" data-mode="siblings"><span>👧👦</span><b>Súrodenci</b></button>
+    </div>
+  </section>
+
+  <section class="daily-card reveal delay-2"><div class="daily-icon">🌟</div><div><span class="eyebrow">NA DNES</span><h2>Dnešný tip pre <span id="dailyName">dieťa</span></h2><p id="dailySummary">Jedna dobrá aktivita. Bez scrollovania.</p></div><button class="circle-go" id="dailyBtn" aria-label="Ukáž dnešný tip">→</button></section>
+
+  <section class="section calm-row"><button class="soft-card" data-view="kid"><span>🎲</span><div><b>Nech si vyberie dieťa</b><small>3 obrázky, potom mobil odložiť</small></div><i>→</i></button><button class="soft-card" data-view="saved"><span>♡</span><div><b>Naše obľúbené</b><small><span id="savedCount">0</span> uložených</small></div><i>→</i></button></section>
+
+  <section class="section week-section"><div class="section-head"><div><span class="eyebrow">TÝŽDEŇ BEZ NUDY</span><h2>7 malých nápadov</h2></div><button class="text-action" id="regenWeek">Vymeniť</button></div><div class="week-strip" id="weekStrip"></div></section>
+  <section class="insight-band" id="insightBand"><div><span class="insight-icon">🌈</span><span><b id="insightTitle">Začnite jednou hrou.</b><small id="insightText">Označ, čo zafungovalo. Výber sa bude zlepšovať.</small></span></div><button class="text-action" data-view="progress">Pozrieť →</button></section>
+</section>
+
+<section class="view" id="discoverView" hidden>
+  <div class="page-head"><div><span class="eyebrow">OBJAV</span><h1>Čo sa vám hodí?</h1><p>Vyber pár vecí. Nemusíš vyplniť všetko.</p></div><button class="icon-text-btn" id="voiceBtn">🎙 Hlasom</button></div>
+  <div class="filter-board">
+    <div class="filter-row"><label>Kde?</label><div class="chip-row" id="locationChips"><button data-value="home" class="active">🏠 Doma</button><button data-value="outside">🌳 Vonku</button><button data-value="travel">🚗 Cesta</button><button data-value="restaurant">🍽 Čakáme</button><button data-value="hotel">🏨 Hotel</button></div></div>
+    <div class="filter-row"><label>Ako dlho?</label><div class="chip-row" id="timeChips"><button data-value="5">5 min</button><button data-value="20" class="active">15–20 min</button><button data-value="40">30+ min</button></div></div>
+    <div class="filter-row"><label>Na čo máte chuť?</label><div class="chip-row wrap multi" id="categoryChips"><button data-value="movement">🤸 Pohyb</button><button data-value="creative">🎨 Tvoriť</button><button data-value="brain">🧠 Hádanky</button><button data-value="pretend">🎭 Fantázia</button><button data-value="calm">🌙 Kľud</button><button data-value="sensory">👐 Objavovať</button></div></div>
+    <details class="advanced"><summary>Ďalšie filtre <span>⌄</span></summary><div class="toggle-grid"><label><input type="checkbox" id="fSolo"><span>🧸 Samostatne</span></label><label><input type="checkbox" id="fNoPrep"><span>⚡ Bez prípravy</span></label><label><input type="checkbox" id="fNoMess"><span>✨ Bez bordelu</span></label><label><input type="checkbox" id="fOnlyNew"><span>🆕 Len nové</span></label><label><input type="checkbox" id="fAtHome"><span>🏠 Z toho, čo máme</span></label><label><input type="checkbox" id="fSiblings"><span>👧👦 Súrodenci</span></label></div></details>
+    <div class="filter-footer"><button class="ghost-btn" id="resetFilters">Reset</button><button class="primary-btn" id="searchBtn">Ukáž hry <span id="resultCount">0</span></button></div>
+  </div>
+  <div class="results-head"><h2>Najlepšie zhody</h2><button class="text-action" id="randomFromResults">🎲 Prekvap ma</button></div><div class="card-grid" id="resultGrid"></div>
+</section>
+
+<section class="view" id="activityView" hidden>
+  <button class="back-fab" data-back="home" aria-label="Späť">←</button>
+  <article class="activity-detail">
+    <div class="activity-poster" id="activityPoster"><span id="activityEmoji">🌈</span><i>✦</i></div>
+    <div class="activity-body">
+      <div class="activity-top"><span class="kicker" id="activityKicker">HRA</span><button class="heart-btn" id="heartBtn" aria-label="Obľúbené">♡</button></div>
+      <h1 id="activityTitle">Lovec farieb</h1><p class="activity-lead" id="activityIntro"></p><div class="meta-pills" id="activityMeta"></div>
+      <section class="instruction-card game-guide"><div class="materials-line"><span>Potrebujete</span><b id="activityMaterials"></b></div><small id="ownedNote"></small><div class="guide-block"><span class="guide-label">1 · PRIPRAV</span><p id="activitySetup"></p></div><div class="guide-block say-block"><span class="guide-label">2 · POVEDZ DIEŤAŤU</span><p id="activitySay"></p></div><div class="guide-block"><span class="guide-label">3 · HRAJTE</span><ol id="activitySteps"></ol></div><div class="guide-block finale-block"><span class="guide-label">🏆 FINÁLE</span><p id="activityFinale"></p></div><div class="guide-block encore-block"><span class="guide-label">↻ CHCE EŠTE?</span><p id="activityEncore"></p></div></section>
+      <details class="detail-drawer"><summary>Viac o hre <span>⌄</span></summary><div class="drawer-body"><div class="parentometer"><div><span>Príprava</span><b id="meterPrep"></b></div><div><span>Neporiadok</span><b id="meterMess"></b></div><div><span>Dohľad</span><b id="meterSupervision"></b></div><div><span>Samostatnosť</span><b id="meterSolo"></b></div></div><div class="variant-grid"><button id="easierBtn"><span>🌱</span><b>Jednoduchšie</b><small id="easierText"></small></button><button id="harderBtn"><span>🔥</span><b>Challenge</b><small id="harderText"></small></button></div><div class="why-card"><span>🧠</span><div><b>Čo si precvičuje</b><p id="activityWhy"></p></div></div><div class="safety-card" id="safetyCard"><span>🛟</span><div><b>Bezpečne</b><p id="activitySafety"></p></div></div></div></details>
+      <div class="finish-block"><h3>Ako to dopadlo?</h3><div class="rating-row"><button data-rating="love">❤️ <span>Top</span></button><button data-rating="ok">🙂 <span>OK</span></button><button data-rating="no">👎 <span>Nie</span></button></div><div class="finish-actions"><button class="ghost-btn" id="playedBtn">✓ Hotovo</button><button class="primary-btn" id="anotherBtn">🎲 Inú</button></div></div>
+    </div>
+  </article>
+</section>
+
+<section class="view" id="kidView" hidden><div class="kid-stage"><button class="kid-exit" data-view="home">×</button><span class="eyebrow">VYBERÁM JA!</span><h1>Ktoré dobrodružstvo?</h1><p>Vyber obrázok a mobil ide bokom. ✨</p><div class="kid-options" id="kidOptions"></div><button class="shake-btn" id="shakeBtn">🎲 Vyžrebovať</button></div></section>
+
+<section class="view" id="savedView" hidden><div class="page-head"><div><span class="eyebrow">NAŠE</span><h1>Čo u vás funguje</h1><p>Obľúbené, overené a história.</p></div><button class="icon-text-btn" data-view="progress">🏅 Dobrodružstvá</button></div><div class="tabs" id="savedTabs"><button data-tab="favorites" class="active">♡ Obľúbené</button><button data-tab="loved">❤️ Top</button><button data-tab="history">🕘 História</button></div><div class="card-grid" id="savedGrid"></div></section>
+<section class="view" id="progressView" hidden><div class="page-head"><div><span class="eyebrow">DOBRODRUŽSTVÁ</span><h1>Malé stopy</h1><p>Bez streakov a výčitiek. Len čo ste spolu skúsili.</p></div></div><div class="stats-grid" id="statsGrid"></div><div class="achievement-grid" id="achievementGrid"></div></section>
+<section class="view" id="profileView" hidden><div class="page-head"><div><span class="eyebrow">PROFIL</span><h1>Nech sa trafíme lepšie</h1><p>Všetko ostáva iba v tomto zariadení.</p></div><button class="icon-text-btn" id="addChildBtn">+ Dieťa</button></div><div class="profile-layout"><div class="child-list" id="childList"></div><div class="profile-editor" id="profileEditor"></div></div><section class="section"><div class="section-head"><div><span class="eyebrow">ČO MÁME DOMA</span><h2>Pomôcky</h2></div></div><div class="inventory-grid" id="inventoryGrid"></div></section><section class="settings-inline"><button class="soft-card" data-view="settings"><span>⚙️</span><div><b>Nastavenia</b><small>animácie, zvuky, inštalácia</small></div><i>→</i></button></section></section>
+<section class="view" id="settingsView" hidden><div class="page-head"><div><span class="eyebrow">NASTAVENIA</span><h1>Pokojne po svojom</h1></div></div><div class="settings-grid"><div class="setting-card"><div><b>Jemné animácie</b><small>Vypnúť pohyb.</small></div><label class="switch"><input type="checkbox" id="motionToggle" checked><span></span></label></div><div class="setting-card"><div><b>Zvuk</b><small>Krátke potvrdenia.</small></div><label class="switch"><input type="checkbox" id="soundToggle"><span></span></label></div><button class="setting-card install" id="installBtn"><div><b>Pridať na plochu</b><small>Používaj ako appku.</small></div><span>→</span></button><button class="setting-card danger" id="clearBtn"><div><b>Vymazať údaje</b><small>Len z tohto zariadenia.</small></div><span>⌫</span></button></div></section>
+</main>
+
+<button class="rescue-fab" id="rescueFab" aria-label="Zachráň ma"><span>🎲</span><b>Zachráň ma</b></button>
+<nav class="bottom-nav" aria-label="Hlavná navigácia"><button data-view="home" class="active"><span>⌂</span><b>Domov</b></button><button data-view="discover"><span>⌕</span><b>Objaviť</b></button><button data-view="saved"><span>♡</span><b>Naše</b></button><button data-view="profile"><span>☺</span><b>Profil</b></button></nav>
+</div>
+
+<dialog id="fineTuneDialog" class="sheet-dialog"><form method="dialog" class="sheet"><div class="sheet-handle"></div><div class="sheet-head"><div><span class="eyebrow">UPRAVIŤ VÝBER</span><h2>Pár detailov</h2></div><button value="cancel" class="icon-btn">×</button></div><div class="quick-settings"><label><span>Kde?</span><select id="quickLocation"><option value="home">🏠 Doma</option><option value="outside">🌳 Vonku</option><option value="travel">🚗 Cesta</option><option value="restaurant">🍽 Čakáme</option><option value="hotel">🏨 Hotel</option></select></label><label><span>Čas</span><select id="quickTime"><option value="10">Do 10 min</option><option value="20" selected>Do 20 min</option><option value="40">30+ min</option></select></label><label><span>Neporiadok</span><select id="quickMess"><option value="any">Nevadí</option><option value="low">Minimum</option><option value="none">Žiadny</option></select></label><label><span>Samostatne?</span><select id="quickSolo"><option value="any">Je mi to jedno</option><option value="solo">Áno</option><option value="together">Spolu</option></select></label></div><button class="mega-cta compact-cta" id="fineTuneGo" value="cancel"><span>🎯</span><span><b>NÁJDI HRU</b></span><span>→</span></button></form></dialog>
+<dialog id="switchChildDialog" class="sheet-dialog"><div class="sheet"><div class="sheet-handle"></div><div class="sheet-head"><div><span class="eyebrow">KTO SA HRÁ?</span><h2>Vyber dieťa</h2></div><button class="icon-btn" data-close-dialog>×</button></div><div id="switchChildList" class="switch-child-list"></div><button class="secondary-cta" data-open-profile>+ Pridať / upraviť</button></div></dialog>
+<dialog id="voiceDialog" class="sheet-dialog"><div class="sheet"><div class="sheet-handle"></div><div class="sheet-head"><div><span class="eyebrow">HLASOM</span><h2>Povedz, čo potrebuješ</h2></div><button class="icon-btn" data-close-dialog>×</button></div><div class="voice-orb" id="voiceOrb">🎙</div><p class="voice-copy" id="voiceCopy">Napríklad: „Tichá hra pre štvorročné dieťa bez pomôcok na 15 minút.“</p><button class="primary-btn" id="startVoice">Počúvať</button></div></dialog>
+<dialog id="installDialog" class="sheet-dialog"><div class="sheet"><div class="sheet-handle"></div><div class="sheet-head"><div><span class="eyebrow">NA PLOCHE</span><h2>Pridať ako appku</h2></div><button class="icon-btn" data-close-dialog>×</button></div><div id="installCopy"></div></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div><div class="confetti" id="confetti" aria-hidden="true"></div>
+<script src="data-v3.js"></script><script src="app-v3.js"></script>
+</body></html>

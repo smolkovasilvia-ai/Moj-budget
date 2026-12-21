@@ -1,20 +1,33 @@
-MAMI, NUDÍM SA! — HRY VERZIA 3
+WORK BITCH v15 FINAL — TRAVEL HUB
 
-Táto verzia nahrádza generickú databázu 700 aktivít novou databázou 700 hotových hier.
-Presne 100 hier pre každý vek 2–8 rokov.
+Nahraj všetkých 7 súborov priamo do koreňa GitHub repozitára a nahraď nimi staré.
 
-Každá hra obsahuje:
-- konkrétne pomôcky
-- presnú prípravu
-- vetu, ktorú má rodič povedať dieťaťu
-- minimálne 3 konkrétne kroky
-- jasné finále
-- pripravené pokračovanie „Chce ešte?“
-- jednoduchšiu a náročnejšiu verziu
-- bezpečnostnú poznámku
-- metadáta pre smart filtre appky
+Novinky v15:
+- Travel Hub: aktívne, plánované a archivované výlety
+- aktívny Travel Mode sa ovláda cez ✈️ pill vpravo hore
+- upravenie, ukončenie, reaktivácia a bezpečné vymazanie výletu
+- archivované výlety sú defaultne iba na čítanie
+- všetky travel výdavky sa dajú znovu otvoriť, upraviť a uložiť
+- tvoje travel výdavky sa obojsmerne synchronizujú s bežným budgetom
+- partnerove travel výdavky nikdy nevstupujú do tvojho budgetu
+- nové grafické vyrovnanie spoločných výdavkov Ty vs. Partner
+- svetlozelený stĺpec = menej zaplatené, svetločervený = viac zaplatené
+- presné sumy, rozdiel, 50:50 podiel a finálna suma na vyrovnanie
+- prepínač Spoločné / Všetky travel výdavky
+- Travel Wrapped a Travel Excel/PDF report
+- Travel tagy sa pri archivácii prestanú ponúkať pri novom výdavku, história zostáva
 
-Nasadenie na GitHub Pages:
-Nahraj OBSAH tohto priečinka do rootu repozitára. index.html musí byť priamo v root priečinku.
+Dáta ostávajú v rovnakom localStorage (mb-v8). Existujúce travel dáta sa pri načítaní migrujú.
 
-Dáta sa ukladajú lokálne v prehliadači.
+v15.1 — opravy (dáta ostávajú v mb-v8, formát sa nemení):
+- import JSON zálohy spustí migrácie a appku znovu načíta
+- tlačidlo „Predvolený“ pri príjme funguje
+- ochrana pri plnom úložisku (najprv sa uvoľnia staré zálohy, potom upozornenie)
+- skryté fixné kategórie sa nezapočítavajú
+- ťuknutie na kategóriu otvorí detail, dlhé podržanie ju upraví
+- úprava / zmazanie prepojeného výdavku sa prejaví aj vo výlete
+- apostrof v tagoch a poznámkach už nerozbije tlačidlá
+- graf funguje aj na starších iPhonoch, opravené preklepy a PDF šablóna
+- Under Control = celkové variabilné výdavky pod súčtom limitov
+
+Detská appka „Mami, nudím sa!“ je v priečinku mami/.
