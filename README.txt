@@ -101,3 +101,13 @@ Nové údaje: workHoursMonth, showWorkHours, wishPauseHours, autoCapture, notBou
 - Premenované na Work Queen: názov na ploche, manifest, hlavička, PDF, obrázky na zdieľanie, súbory exportu.
 - Ikony premenované na icon-queen-192/512.png, aby si ich telefóny načítali nanovo. Cache SW: work-queen-v24.
 - Údaje ostávajú v mb-v8, nič sa nestratí.
+
+=== v23 ===
+- Úvodný sprievodca pre nových používateľov.
+  - Kroky: meno, príjem, výplata, tón, kategórie, pravidelné platby.
+  - Existujúcim používateľom s dátami sa nezobrazí. Dá sa spustiť znova v Chytrých funkciách.
+- Pripomienka zálohy raz za 7 dní na Domove. Zálohovať = zdieľanie súboru (iCloud/Súbory), inak stiahnutie.
+- Domov: Príjem/Minuté/Odložené sa rozbalí ťuknutím.
+- Odznaky (18) v Profile a v menu. Za 3/6/10 odznakov sa odomknú motívy Levanduľa, Champagne, Cherry.
+- Výzva s kamoškami: rebríček dní bez míňania cez kód v správe (bez servera).
+- privacy.html: pracovná verzia zásad ochrany súkromia, odkaz v Profil › Súkromie.
