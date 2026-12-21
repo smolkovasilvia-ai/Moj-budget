@@ -54,3 +54,15 @@ v17 — chytré funkcie (Profil → Chytré funkcie):
 - Pauza pred kúpou (predvolene 48 h) a počítadlo „Nekúpené = zarobené“
 - Wrapped ako obrázok 9:16 na Instagram (Prehľad → Wrapped → Zdieľať)
 Nové údaje: workHoursMonth, showWorkHours, wishPauseHours, autoCapture, notBought; existujúce dáta bez zmeny.
+
+=== v18 ===
+- Nové logo Money Ring (logo.svg, icon-192/512.png).
+- Prehľad: skóre Finančného zdravia 0–100 (sporenie, rozpočet, vankúš, dlhy, predplatné) s tipmi.
+- Ciele > 🛡️ Istota:
+  - Finančný vankúš (na koľko mesiacov vydržíš bez príjmu).
+  - Predplatné radar (automatická detekcia, upozornenie pred platbou a koncom skúšobnej verzie, zrušenie = ročná úspora do počítadla).
+  - Dlhy (deň finančnej slobody, snehová guľa/lavína, extra splátka a ušetrené úroky).
+- Domov: 🛑 SOS nákup (30 s dýchanie, hodiny práce, hodnota o 10 rokov, nekúpim/wishlist/kúpim), odpočet do výplaty, upozornenia na predplatné.
+- Pri zadávaní výdavku: „Budúca ty“ – hodnota sumy o 10 rokov pri 7 %.
+- Profil > Chytré funkcie: deň výplaty, zapnutie Budúcej ty.
+- Nové údaje: subs, subIgnore, debts, debtExtra, debtMethod, cushion, payday, showFuture (kľúč mb-v8 nezmenený).
