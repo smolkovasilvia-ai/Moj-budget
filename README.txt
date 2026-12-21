@@ -111,3 +111,8 @@ Nové údaje: workHoursMonth, showWorkHours, wishPauseHours, autoCapture, notBou
 - Odznaky (18) v Profile a v menu. Za 3/6/10 odznakov sa odomknú motívy Levanduľa, Champagne, Cherry.
 - Výzva s kamoškami: rebríček dní bez míňania cez kód v správe (bez servera).
 - privacy.html: pracovná verzia zásad ochrany súkromia, odkaz v Profil › Súkromie.
+
+=== v24 (návrh, zatiaľ len vo vývojovej vetve) ===
+- Jemné doladenie pôvodného vzhľadu:
+  - rámiky kariet, nadpis „Tvoj mesiac“, štítok „Citát dňa“;
+  - zaoblené prepínače, matná horná a spodná lišta, viac miesta medzi sekciami.
