@@ -66,3 +66,12 @@ Nové údaje: workHoursMonth, showWorkHours, wishPauseHours, autoCapture, notBou
 - Pri zadávaní výdavku: „Budúca ty“ – hodnota sumy o 10 rokov pri 7 %.
 - Profil > Chytré funkcie: deň výplaty, zapnutie Budúcej ty.
 - Nové údaje: subs, subIgnore, debts, debtExtra, debtMethod, cushion, payday, showFuture (kľúč mb-v8 nezmenený).
+
+=== v19 ===
+- Ciele > 💑 Pár: spoločný rozpočet pre pár.
+  - Kto platil, pomer (aj podľa príjmov), kto komu dlží, vyrovnanie.
+  - Synchronizácia cez kód v správe, bez servera. Zlúčenie podľa id, novšia zmena vyhráva.
+- Prehľad: 📸 zdieľanie skóre ako obrázok 1080×1920 (bez súm).
+- Prehľad: 📈 Moja inflácia (posledné 3 mesiace vs. pred rokom alebo predošlý štvrťrok; kategórie aj opakované nákupy).
+- 🗓️ Týždenné zhrnutie: automaticky v prvý deň nového týždňa (vypínateľné v Chytrých funkciách), aj tlačidlo v Prehľade.
+- Nové údaje: couple, weeklyAuto, lastWeekly (kľúč mb-v8 nezmenený).
