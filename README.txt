@@ -30,4 +30,11 @@ v15.1 — opravy (dáta ostávajú v mb-v8, formát sa nemení):
 - graf funguje aj na starších iPhonoch, opravené preklepy a PDF šablóna
 - Under Control = celkové variabilné výdavky pod súčtom limitov
 
+v15.2:
+- automatické zálohy sú v samostatnom kľúči mb-v8-snapshots, hlavné dáta sa ukladajú vždy prvé
+- import zálohy sa dá vrátiť cez Posledné zálohy
+- ročný PDF a Excel report so súhrnom za celý rok a prehľadom po mesiacoch
+- reporty ukazujú sumy aj pri zapnutom Privacy mode
+- CSV: fixné a odložené položky, podkategória, mood, výlet; oddeľovač ; a desatinná čiarka
+
 Detská appka „Mami, nudím sa!“ je v priečinku mami/.
