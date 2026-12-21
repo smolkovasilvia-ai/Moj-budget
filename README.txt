@@ -46,3 +46,11 @@ v16 — nový vzhľad (všetky funkcie a dáta zachované, kľúč mb-v8 bez zme
 - Prehľad: kompaktné záložky, „Vedela si, že…“ karty
 - Ciele: Wishlist, Výzvy (vyzdvihnutie XP jedným ťuknutím) a Výlety na jednom mieste
 - Profil: nastavenia rozdelené do podstránok
+
+v17 — chytré funkcie (Profil → Chytré funkcie):
+- Koľko hodín práce to stojí: pri novom výdavku a vo Wishliste
+- Zapisovanie platieb Apple Pay: Skratky skopírujú sumu a obchod, v appke „📋 Vložiť platbu zo schránky“;
+  v Safari funguje aj odkaz ?amount=12.50&merchant=Lidl
+- Pauza pred kúpou (predvolene 48 h) a počítadlo „Nekúpené = zarobené“
+- Wrapped ako obrázok 9:16 na Instagram (Prehľad → Wrapped → Zdieľať)
+Nové údaje: workHoursMonth, showWorkHours, wishPauseHours, autoCapture, notBought; existujúce dáta bez zmeny.
