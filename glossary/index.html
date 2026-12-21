@@ -212,6 +212,29 @@ body.has-dock{padding-bottom:calc(170px + env(safe-area-inset-bottom,0px))}
 .msg{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;margin:8px 0;white-space:pre-wrap}
 .wrow{padding:14px;border-bottom:1px solid var(--line)}.wrow:last-child{border-bottom:0}
 .foot{text-align:center;color:var(--mut);font-size:12px;margin:30px 0 10px}
+.note{display:flex;gap:10px;align-items:flex-start;border-radius:16px;padding:12px 14px;margin-bottom:12px;background:var(--goldBg);color:var(--ink);border:1px solid color-mix(in srgb,var(--gold) 25%,transparent)}
+.note .ic{color:var(--gold);margin-top:2px}.note div{flex:1;font-size:15px}.note b{display:block;font-size:13px;color:var(--gold)}
+.reward{border-radius:var(--r);padding:16px;margin-bottom:12px;background:linear-gradient(150deg,var(--goldBg),var(--card));border:1px solid color-mix(in srgb,var(--gold) 30%,transparent)}
+.reward b{font:700 18px Outfit,sans-serif;display:block}.reward p{font-size:14px;margin:4px 0 12px}
+button.kpis{width:100%;text-align:left;color:inherit;cursor:pointer}
+.bars{display:flex;align-items:flex-end;gap:4px;height:150px;margin-top:10px}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%}
+.bars i{display:block;width:100%;background:var(--blush);border-radius:6px 6px 2px 2px;min-height:3px}
+.bars .cur i{background:var(--lac)}.bars span{font-size:11px;color:var(--mut)}
+.hbar{margin:10px 0}.hbar .spread{font-size:14px}.hbar .tr{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:4px}.hbar .tr i{display:block;height:100%;background:var(--lac);border-radius:99px}
+.money.six{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:560px){.money.six{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.pgrid button{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:var(--card2)}
+.pgrid img{width:100%;height:100%;object-fit:cover;display:block}
+.pgrid span{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 6px;font-size:11px;font-weight:600;color:#fff;text-align:left;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+.pgrid em{position:absolute;top:6px;right:6px;font-style:normal;font-size:10px;font-weight:700;background:rgba(0,0,0,.55);color:#fff;padding:2px 7px;border-radius:99px}
+.onb{text-align:center;padding:24px 4px 8px}.onb .lg{width:88px;height:88px;margin:0 auto 14px;border-radius:26px;display:grid;place-items:center;background:linear-gradient(160deg,var(--b1),var(--b2))}.onb .lg svg{width:60px;height:60px}
+.onb h2{font-size:30px;line-height:1.1;margin-bottom:8px}.onb p{color:var(--mut);margin-bottom:6px}
+.steps{display:flex;gap:6px;justify-content:center;margin:6px 0 4px}.steps i{width:28px;height:5px;border-radius:9px;background:var(--line)}.steps i.on{background:var(--lac)}
+.choice{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:14px;border-radius:18px;border:1px solid var(--line);background:var(--card);margin-bottom:8px;cursor:pointer}
+.choice b{display:block;font-size:16px}.choice small{color:var(--mut);font-size:13px}.choice .ic{color:var(--lac);width:26px;height:26px}
+.tip{font-size:14px;text-align:left;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (min-width:700px){.acts{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:380px){.kpis b{font-size:18px}.money b{font-size:17px}.kv{grid-template-columns:7em minmax(0,1fr)}}
@@ -268,7 +291,7 @@ const FIELDS={hair:{l:'Vlasy',who:'Kaderníčka',rx:'Receptúra'},nails:{l:'Nech
 const DEF_SVC=[{f:'hair',n:'Farbenie odrastov',p:45,w:5},{f:'hair',n:'Farbenie celej hlavy',p:60,w:6},{f:'hair',n:'Melír / balayage',p:110,w:10},{f:'hair',n:'Tónovanie',p:35,w:6},{f:'hair',n:'Strih',p:30,w:6},
 {f:'nails',n:'Gél lak',p:25,w:3},{f:'nails',n:'Doplnenie gél',p:35,w:3},{f:'nails',n:'Nový set',p:45,w:3},{f:'nails',n:'Akryl',p:50,w:3},{f:'nails',n:'Oprava nechtu',p:5,w:0},
 {f:'skin',n:'Čistenie pleti',p:45,w:6},{f:'skin',n:'Laminácia obočia',p:30,w:6},{f:'skin',n:'Farbenie rias a obočia',p:15,w:4},{f:'skin',n:'Lash lifting',p:35,w:6},{f:'skin',n:'Chemický peeling',p:55,w:4}];
-const DEF_TPL={remind:'Ahoj {meno}! Blíži sa čas na {sluzba}. Kedy by sa ti hodilo? {podpis}',debt:'Ahoj {meno}, len jemne pripomínam doplatok {dlh} za poslednú návštevu. Ďakujem! {podpis}',miss:'Ahoj {meno}, dlho sme sa nevideli! Mám pre teba voľné termíny, daj vedieť, ak chceš prísť. {podpis}'};
+const DEF_TPL={bday:'Všetko najlepšie k narodeninám, {meno}! Prajem ti krásny deň plný radosti. {podpis}',remind:'Ahoj {meno}! Blíži sa čas na {sluzba}. Kedy by sa ti hodilo? {podpis}',debt:'Ahoj {meno}, len jemne pripomínam doplatok {dlh} za poslednú návštevu. Ďakujem! {podpis}',miss:'Ahoj {meno}, dlho sme sa nevideli! Mám pre teba voľné termíny, daj vedieť, ak chceš prísť. {podpis}'};
 const BRANDS=["L'Oréal Majirel","Wella Koleston","Schwarzkopf Igora","Londa","Matrix SoColor","Goldwell Topchic","Davines","Alfaparf"];
 const defRecipe=f=>f==='hair'?{brand:'',parts:[{shade:'',g:''}],ox:'',ratio:'',time:'',zone:'',extra:''}:f==='nails'?{system:'',shape:'',length:'',colors:'',materials:'',repair:false}:{skin:'',products:'',reaction:'',home:''};
 
@@ -288,11 +311,22 @@ let IX=new Map();
 let view={tab:'today',client:null,filter:'all'};
 let D=null,curSheet=null,locked=false,hiddenAt=0;
 
-const defSet=()=>({id:'settings',name:'',salon:'',sign:'',fields:['hair','nails','skin'],discreet:false,pinHash:'',pinSalt:'',lastBackup:'',trialStart:today(),license:'',services:clone(DEF_SVC),tpl:clone(DEF_TPL),welcome:true,cc:'421',persisted:false});
+const defSet=()=>({id:'settings',name:'',salon:'',sign:'',fields:['hair','nails','skin'],discreet:false,pinHash:'',pinSalt:'',lastBackup:'',trialStart:today(),license:'',services:clone(DEF_SVC),tpl:clone(DEF_TPL),loyalty:{on:true,mode:'both',visits:10,spent:300,kind:'%',value:10},retention:3,onboarded:false,welcome:true,cc:'421',persisted:false});
 async function saveSet(){await DB.put('meta',S.set)}
 function reindex(){IX=new Map();for(const c of S.clients)IX.set(c.id,[]);for(const v of S.visits){if(!IX.has(v.clientId))IX.set(v.clientId,[]);IX.get(v.clientId).push(v)}for(const a of IX.values())a.sort((x,y)=>y.date.localeCompare(x.date)||(y.created||0)-(x.created||0))}
 const byId=id=>S.clients.find(c=>c.id===id);
 function info(c){const vs=IX.get(c.id)||[];const last=vs[0];const next=last&&last.next?last.next:'';let debt=0,spent=0;for(const v of vs){debt+=Math.max(0,(+v.price||0)-(+v.paid||0));spent+=(+v.paid||0)}return{vs,last,next,debt,spent}}
+function bdayIn(c){if(!c.bday)return null;const t=pd(today()),b=pd(c.bday);let n=new Date(t.getFullYear(),b.getMonth(),b.getDate());if(n<t)n=new Date(t.getFullYear()+1,b.getMonth(),b.getDate());return Math.round((n-t)/864e5)}
+const bdTxt=n=>n===0?'dnes':n===1?'zajtra':`o ${n} ${pl(n,'deň','dni','dní')}`;
+function loyalty(c){const L=S.set.loyalty;if(!L||!L.on)return null;const last=((c.rewards||[]).slice(-1)[0]||{}).date||'';const vs=(IX.get(c.id)||[]).filter(v=>v.date>last);const n=vs.length,sum=vs.reduce((s,v)=>s+(+v.paid||0),0);
+ const nv=L.mode!=='spent'?Math.max(0,(+L.visits||10)-n):null,ns=L.mode!=='visits'?Math.max(0,(+L.spent||300)-sum):null;const due=nv===0||ns===0;
+ const left=[nv!=null?`${nv} ${pl(nv,'návšteva','návštevy','návštev')}`:'',ns!=null?eur(ns):''].filter(Boolean).join(' alebo ');
+ const pct=Math.min(100,Math.max(nv!=null?n/(+L.visits||10)*100:0,ns!=null?sum/(+L.spent||300)*100:0));
+ return{n,sum,due,left,pct,label:L.kind==='%'?(+L.value||0)+' %':eur(+L.value||0)}}
+const lastAct=c=>{const l=(IX.get(c.id)||[])[0];return l?l.date:ymd(new Date(c.created||Date.now()))};
+const stale=()=>{const t=today(),lim=(+S.set.retention||3)*365;return S.clients.filter(c=>!c.sample&&dd(t,lastAct(c))>lim&&!(c.keepUntil&&c.keepUntil>=t))};
+function matchF(c,i,f){const t=today(),b=bdayIn(c);return f==='all'||(f==='today'&&c.today===t)||(f==='late'&&i.next&&i.next<t)||(f==='allergy'&&!!(c.allergies||c.contra))||(f==='debt'&&i.debt>0)||(f==='noshow'&&(c.noShow||0)>0)||(f==='vip'&&c.vip)||(f==='bday'&&b!==null&&b<=30)||(!!FIELDS[f]&&cFields(c).includes(f))}
+const FILTERS=()=>[['all','Všetky'],['today','Dnes'],['late','Mešká'],['allergy','Alergia'],['debt','Dlh'],['noshow','Neprichádza'],['vip','VIP'],['bday','Narodeniny'],...(S.set.fields.length>1?S.set.fields.map(f=>[f,FIELDS[f].l]):[])];
 const cFields=c=>(c.fields&&c.fields.length?c.fields:S.set.fields).filter(f=>FIELDS[f]);
 async function putClient(c){c.updated=Date.now();await DB.put('clients',c);const i=S.clients.findIndex(x=>x.id===c.id);if(i<0)S.clients.push(c);else S.clients[i]=c;reindex()}
 async function putVisit(v){v.updated=Date.now();await DB.put('visits',v);const i=S.visits.findIndex(x=>x.id===v.id);if(i<0)S.visits.push(v);else S.visits[i]=v;reindex()}
@@ -334,16 +368,19 @@ function backupAge(){return S.set.lastBackup?dd(today(),S.set.lastBackup):null}
 function vToday(){const t=today(),st=stats(),d=new Date(),h=d.getHours();
  const greet=(h<10?'Dobré ráno':h<18?'Ahoj':'Dobrý večer')+(S.set.name?', '+esc(first(S.set.name)):'');
  const band=`<div class="wrap"><div class="top"><span class="brand">${LOGO} Glossary</span>${hdr()}</div>${BOTTLE}<p class="hi">${greet}</p><h1>${WD[d.getDay()]} ${d.getDate()}. ${MG[d.getMonth()]}</h1>
- <div class="kpis"><div><b>${st.todayN}</b><span>dnes v kresle</span></div><div><b>${S.set.discreet?'••••':esc(eur(st.month))}</b><span>v ${ML[d.getMonth()]}</span></div><div><b>${st.monthV}</b><span>${pl(st.monthV,'návšteva','návštevy','návštev')}</span></div></div></div>`;
+ <button class="kpis" data-a="goStats" aria-label="Štatistiky"><div><b>${st.todayN}</b><span>dnes v kresle</span></div><div><b>${S.set.discreet?'••••':esc(eur(st.month))}</b><span>v ${ML[d.getMonth()]}</span></div><div><b>${st.monthV}</b><span>${pl(st.monthV,'návšteva','návštevy','návštev')}</span></div></button></div>`;
  let m='';
  if(S.set.welcome&&S.clients.some(c=>c.sample))m+=`<div class="welcome"><b>Vitaj v Glossary</b><p class="small">Klientky nižšie sú vymyslené ukážky, aby si videla, ako appka funguje. Keď budeš chcieť začať naostro, jedným ťuknutím ich vymažeš.</p><div class="row" style="margin-top:12px"><button class="btn pri sm" data-a="goProfile">Nastaviť profil</button><button class="btn sm" data-a="clearSamples">Vymazať ukážky</button></div></div>`;
  const ba=backupAge();
  if(ba===null||ba>=7)m+=`<div class="alertbar">${ic('cloud')}<div><b>${ba===null?'Ešte nemáš zálohu':`Posledná záloha pred ${ba} ${pl(ba,'dňom','dňami','dňami')}`}</b>Všetko je len v tomto telefóne. Záloha trvá 10 sekúnd.</div><button class="btn danger sm" data-a="backup">Zálohovať</button></div>`;
- const todayC=S.clients.filter(c=>c.today===t);
+ const todayC=S.clients.filter(c=>c.today===t).sort((a,b)=>(a.todayTime||'99').localeCompare(b.todayTime||'99'));
+ const st3=stale();if(st3.length)m+=`<div class="alertbar">${ic('shield')}<div><b>${st3.length} ${pl(st3.length,'klientka nebola','klientky neboli','klientok nebolo')} viac ako ${S.set.retention} ${pl(+S.set.retention,'rok','roky','rokov')}</b>Podľa súhlasu ich údaje treba vymazať.</div><button class="btn danger sm" data-a="retention">Skontrolovať</button></div>`;
  m+=`<h2 class="sec">Dnes v kresle <small>${todayC.length?todayC.length+' '+pl(todayC.length,'klientka','klientky','klientok'):''}</small></h2>`;
- m+=todayC.length?`<div class="list">${todayC.map(c=>{const i=info(c);return crow(c,i.last?`Minule: ${esc(i.last.service||'')} · ${rel(i.last.date)}`:'Prvá návšteva',`<button class="btn soft sm" data-a="visit" data-id="${c.id}">${ic('plus')}Návšteva</button>`)}).join('')}</div><button class="btn ghost sm" style="margin-top:8px" data-a="pickToday">${ic('chair')}Pridať klientku na dnes</button>`
+ m+=todayC.length?`<div class="list">${todayC.map(c=>{const i=info(c);const lo=loyalty(c);return crow(c,`${c.todayTime?`<b style="color:var(--lac)">${esc(c.todayTime)}</b> · `:''}${c.nextNote?`Nabudúce: ${priv(c.nextNote)}`:i.last?`Minule: ${esc(i.last.service||'')} · ${rel(i.last.date)}`:'Prvá návšteva'}${lo&&lo.due?' · <b style="color:var(--gold)">vernostná odmena</b>':''}`,`<button class="btn soft sm" data-a="visit" data-id="${c.id}">${ic('plus')}Návšteva</button>`)}).join('')}</div><button class="btn ghost sm" style="margin-top:8px" data-a="pickToday">${ic('chair')}Pridať klientku na dnes</button>`
   :`<div class="list"><div class="empty">Kto dnes príde? Pridaj si ich sem a karta bude po ruke jedným ťuknutím.<br><button class="btn pri sm" style="margin-top:12px" data-a="pickToday">${ic('chair')}Pridať klientku na dnes</button></div></div>`;
  const rows=S.clients.map(c=>({c,i:info(c)}));
+ const bd=S.clients.map(c=>({c,n:bdayIn(c)})).filter(x=>x.n!==null&&x.n<=7).sort((a,b)=>a.n-b.n);
+ if(bd.length)m+=`<h2 class="sec">Narodeniny</h2><div class="list">${bd.map(({c,n})=>crow(c,`${n===0?'<b style="color:var(--lac)">dnes má narodeniny</b>':'narodeniny '+bdTxt(n)} · ${fDs(addDays(t,n))}`,`<button class="btn soft sm" data-a="goWrite">${ic('msg')}Zablahoželať</button>`)).join('')}</div>`;
  const over=rows.filter(r=>r.i.next&&r.i.next<t).sort((a,b)=>a.i.next.localeCompare(b.i.next));
  const soon=rows.filter(r=>r.i.next&&r.i.next>=t&&dd(r.i.next,t)<=7).sort((a,b)=>a.i.next.localeCompare(b.i.next));
  const debt=rows.filter(r=>r.i.debt>0).sort((a,b)=>b.i.debt-a.i.debt);
@@ -356,13 +393,13 @@ function vToday(){const t=today(),st=stats(),d=new Date(),h=d.getHours();
 
 function vClients(){const n=S.clients.length;
  const band=`<div class="wrap"><div class="top"><span class="brand">${LOGO} Glossary</span>${hdr()}</div><h1 style="margin-top:12px">Klientky</h1><p class="sub">${n} ${pl(n,'klientka','klientky','klientok')} v karte</p></div>`;
- const fs=S.set.fields;const F=[['all','Všetky'],['allergy','Alergia'],['debt','Dlh'],['noshow','Neprichádza'],['vip','VIP'],...(fs.length>1?fs.map(f=>[f,FIELDS[f].l]):[])];
+ const F=FILTERS();
  const main=`<div class="spread" style="margin-bottom:10px"><div class="fchips">${F.map(([k,l])=>chip('filter',k,l,view.filter===k,'filter')).join('')}</div></div><button class="btn pri" style="width:100%;margin-bottom:12px" data-a="newClient">${ic('plus')}Nová klientka</button><div id="list"></div>`;
  return{band,main}}
 function renderList(){const el=$('#list');if(!el)return;const q=norm($('#q').value.trim()),t=today();
  let rows=S.clients.map(c=>({c,i:info(c)}));
  const f=view.filter;
- rows=rows.filter(({c,i})=>f==='all'||(f==='allergy'&&(c.allergies||c.contra))||(f==='debt'&&i.debt>0)||(f==='noshow'&&(c.noShow||0)>0)||(f==='vip'&&c.vip)||(FIELDS[f]&&cFields(c).includes(f)));
+ rows=rows.filter(({c,i})=>matchF(c,i,f));
  if(q)rows=rows.filter(({c,i})=>norm([c.name,c.phone,c.ig,c.notes,...i.vs.map(v=>rxShort(v)+' '+(v.service||''))].join(' ')).includes(q)||norm(c.phone).replace(/\D/g,'').includes(q.replace(/\D/g,'')||'§'));
  rows.sort((a,b)=>q?a.c.name.localeCompare(b.c.name,'sk'):((b.i.last?.date||'')).localeCompare(a.i.last?.date||'')||a.c.name.localeCompare(b.c.name,'sk'));
  el.innerHTML=rows.length?`<div class="list">${rows.map(({c,i})=>crow(c,i.last?`${esc(i.last.service||'Návšteva')} · ${rel(i.last.date)}${i.next?` · ďalšia ${i.next<t?'<b style="color:var(--red)">mešká</b>':fDs(i.next)}`:''}`:'Zatiaľ bez návštevy')).join('')}</div>`:`<div class="list"><div class="empty">${q?'Nikoho takého nemám. Skús iné písmená, diakritika nevadí.':'Zatiaľ tu nikto nie je.'}</div></div>`}
@@ -375,6 +412,7 @@ function vClient(id){const c=byId(id);if(!c){view={tab:'clients',filter:'all'};r
  if(i.debt>0)chips.push(`<span class="bchip">${ic('coin')}Dlh ${disc?'••••':esc(eur(i.debt))}</span>`);
  if(c.noShow)chips.push(`<span class="bchip">${c.noShow}× neprišla</span>`);
  if(c.vip)chips.push(`<span class="bchip">${ic('star')}VIP</span>`);
+ const bn=bdayIn(c);if(bn!==null&&bn<=14)chips.push(`<span class="bchip ${bn<=1?'hot':''}">Narodeniny ${bdTxt(bn)}</span>`);
  const needPatch=cFields(c).some(f=>f==='hair'||f==='skin');
  if(needPatch){const age=c.patch?dd(t,c.patch):null;if(age===null||age>183)chips.push(`<span class="bchip hot">${ic('alert')}${age===null?'Bez testu na koži':'Test na koži starší ako 6 mes.'}</span>`)}
  const band=`<div class="wrap"><div class="top"><button class="hb" data-a="back" aria-label="Späť">${ic('back')}</button><span style="margin-right:auto"></span>${hdr()}<button class="hb" data-a="editClient" data-id="${c.id}" aria-label="Upraviť">${ic('edit')}</button></div>
@@ -382,17 +420,22 @@ function vClient(id){const c=byId(id);if(!c){view={tab:'clients',filter:'all'};r
  let m='';
  if((c.allergies||c.contra)&&!disc)m+=`<div class="alerts">${c.allergies?`<b>Alergia: ${esc(c.allergies)}</b>`:''}${c.contra?`<b>Kontraindikácie: ${esc(c.contra)}</b>`:''}</div>`;
  m+=`<div class="acts"><button class="btn pri" data-a="visit" data-id="${c.id}">${ic('plus')}Návšteva</button><button class="btn soft" data-a="repeat" data-id="${c.id}" ${i.last?'':'disabled'}>${ic('repeat')}Ako minule</button><button class="btn" data-a="toggleToday" data-id="${c.id}">${ic('chair')}${c.today===t?'Je na dnes':'Na dnes'}</button>${c.phone?`<a class="btn" href="tel:${esc(c.phone.replace(/\s/g,''))}">${ic('phone')}Zavolať</a>`:`<button class="btn" data-a="editClient" data-id="${c.id}">${ic('phone')}Pridať číslo</button>`}</div>`;
+ if(c.nextNote)m+=`<div class="note">${ic('edit')}<div><b>Na nabudúce</b>${priv(c.nextNote)}</div><button class="btn ghost sm" data-a="noteDone" data-id="${c.id}">Hotovo</button></div>`;
+ const lo=loyalty(c);if(lo&&lo.due)m+=`<div class="reward"><b>Čas poďakovať za vernosť</b><p>${esc(first(c.name))} má za sebou ${lo.n} ${pl(lo.n,'návštevu','návštevy','návštev')} a ${disc?'••••':esc(eur(lo.sum))} od ${(c.rewards||[]).length?'poslednej odmeny':'začiatku'}. Navrhujem zľavu <b style="display:inline;font-size:inherit">${esc(lo.label)}</b> ako poďakovanie.</p><div class="row"><button class="btn pri sm" data-a="visitReward" data-id="${c.id}">${ic('star')}Zľava pri návšteve</button><button class="btn sm" data-a="rewardGiven" data-id="${c.id}">Odmenu som už dala</button></div></div>`;
  const lv=i.last;
  if(lv){const meta=rxMeta(lv);m+=`<div class="recipe"><div class="spread"><small>Posledná ${FIELDS[lv.field]?.rx.toLowerCase()||'návšteva'} · ${fD(lv.date)} (${rel(lv.date)})</small></div><div class="rx">${rxText(lv)}</div>${meta.length?`<div class="rx-meta">${meta.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}${lv.recipe?.extra?`<p class="small" style="margin:-6px 0 12px">${esc(lv.recipe.extra)}</p>`:''}${lv.notes?`<p class="small mut" style="margin:-4px 0 12px">${priv(lv.notes)}</p>`:''}<button class="btn pri" style="width:100%" data-a="repeat" data-id="${c.id}">${ic('repeat')}Zopakovať presne ako minule</button></div>`}
  else m+=`<div class="recipe"><small>Zatiaľ žiadna návšteva</small><div class="rx">Prvá návšteva?</div><p class="small mut" style="margin-bottom:12px">Zapíš receptúru a odfoť výsledok. Nabudúce ju zopakuješ jedným ťuknutím.</p><button class="btn pri" style="width:100%" data-a="visit" data-id="${c.id}">${ic('plus')}Zapísať prvú návštevu</button></div>`;
  m+=`<div class="money"><div class="${i.debt>0?'neg':''}"><b>${disc?'••••':esc(eur(i.debt))}</b><span>dlh</span></div><div><b>${disc?'••••':esc(eur(i.spent))}</b><span>zaplatila spolu</span></div><div><b>${i.next?esc(pd(i.next).getDate()+'. '+(pd(i.next).getMonth()+1)+'.'):'–'}</b><span>${i.next?(i.next<t?'mala prísť':'ďalší termín'):'termín neurčený'}</span></div></div>`;
  m+=`<div class="row" style="margin-bottom:12px">${i.debt>0?`<button class="btn sm" data-a="payAll" data-id="${c.id}">${ic('check')}Doplatila všetko</button>`:''}<button class="btn sm" data-a="noShow" data-id="${c.id}">Neprišla na termín${c.noShow?` (${c.noShow}×)`:''}</button>${c.noShow?`<button class="btn ghost sm" data-a="noShowUndo" data-id="${c.id}">−1</button>`:''}</div>`;
+ if(lo&&!lo.due)m+=`<div class="card" style="padding:12px 16px"><div class="spread small"><span>${ic('star')} Do vernostnej odmeny: <b>${esc(lo.left)}</b></span><span class="mut">${esc(lo.label)}</span></div><div class="meter"><i style="width:${Math.round(lo.pct)}%"></i></div></div>`;
  const prof=[['Odbor',cFields(c).map(f=>FIELDS[f].l).join(', ')],['Alergie',c.allergies?priv(c.allergies):'<span class="mut">žiadne známe</span>'],['Kontraindikácie',c.contra?priv(c.contra):'<span class="mut">–</span>']];
  if(needPatch)prof.push(['Test na koži',c.patch?`${fD(c.patch)} (${rel(c.patch)})`:'<span style="color:var(--red)">nerobený</span>']);
+ if(c.bday){prof.push(['Narodeniny',`${fD(c.bday)} · ${bdTxt(bdayIn(c))}`])}
+ if((c.rewards||[]).length)prof.push(['Vernostné odmeny',c.rewards.map(r=>fD(r.date)).join(', ')]);
  if(c.profile)prof.push(['Vlasy / nechty / pleť',priv(c.profile)]);if(c.notes)prof.push(['Poznámky',priv(c.notes)]);
  m+=`<div class="card"><h3>Profil<button class="btn ghost sm" style="margin-left:auto" data-a="editClient" data-id="${c.id}">${ic('edit')}Upraviť</button></h3><dl class="kv">${prof.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></div>`;
  m+=`<h2 class="sec">História <small>${i.vs.length} ${pl(i.vs.length,'návšteva','návštevy','návštev')}</small></h2>`;
- m+=i.vs.length?`<div class="tl">${i.vs.map(v=>{const debt=Math.max(0,(+v.price||0)-(+v.paid||0));const meta=rxMeta(v);return `<div class="vis"><div class="spread"><div><h4>${esc(v.service||FIELDS[v.field]?.l||'Návšteva')}</h4><span class="when">${fD(v.date)} · ${rel(v.date)}</span></div><button class="ib" data-a="editVisit" data-id="${v.id}" aria-label="Upraviť návštevu">${ic('edit')}</button></div><div class="r">${rxText(v)}</div>${meta.length?`<div class="small mut">${meta.map(esc).join(' · ')}</div>`:''}${v.notes?`<div class="small" style="margin-top:4px">${priv(v.notes)}</div>`:''}<div class="row small" style="margin-top:8px">${v.price!==''&&v.price!=null?`<span class="flag ${debt>0?'f-gold':'f-ok'}">${disc?'••••':esc(eur(v.price))}${debt>0?` · dlh ${disc?'':esc(eur(debt))}`:' · zaplatené'}</span>`:''}${v.next?`<span class="flag f-lac">ďalšia ${esc(fDs(v.next))}</span>`:''}</div>${(v.photos||[]).length?`<div class="thumbs">${v.photos.map(p=>`<button data-a="view" data-id="${v.id}" data-p="${p.id}"><img data-ph="${p.id}" alt="${p.kind==='pred'?'Pred':'Po'}"><i>${p.kind==='pred'?'Pred':'Po'}</i></button>`).join('')}</div>`:''}</div>`}).join('')}</div>`:`<div class="list"><div class="empty">História je prázdna.</div></div>`;
+ m+=i.vs.length?`<div class="tl">${i.vs.map(v=>{const debt=Math.max(0,(+v.price||0)-(+v.paid||0));const meta=rxMeta(v);return `<div class="vis"><div class="spread"><div><h4>${esc(v.service||FIELDS[v.field]?.l||'Návšteva')}</h4><span class="when">${fD(v.date)} · ${rel(v.date)}</span></div><button class="ib" data-a="editVisit" data-id="${v.id}" aria-label="Upraviť návštevu">${ic('edit')}</button></div><div class="r">${rxText(v)}</div>${meta.length?`<div class="small mut">${meta.map(esc).join(' · ')}</div>`:''}${v.notes?`<div class="small" style="margin-top:4px">${priv(v.notes)}</div>`:''}<div class="row small" style="margin-top:8px">${v.price!==''&&v.price!=null?`<span class="flag ${debt>0?'f-gold':'f-ok'}">${disc?'••••':esc(eur(v.price))}${debt>0?` · dlh ${disc?'':esc(eur(debt))}`:' · zaplatené'}</span>`:''}${v.next?`<span class="flag f-lac">ďalšia ${esc(fDs(v.next))}</span>`:''}${v.reward?'<span class="flag f-gold">vernostná zľava</span>':''}</div>${(v.photos||[]).length?`<div class="thumbs">${v.photos.map(p=>`<button data-a="view" data-id="${v.id}" data-p="${p.id}"><img data-ph="${p.id}" alt="${p.kind==='pred'?'Pred':'Po'}"><i>${p.kind==='pred'?'Pred':'Po'}</i></button>`).join('')}</div>`:''}</div>`}).join('')}</div>`:`<div class="list"><div class="empty">História je prázdna.</div></div>`;
  const cs=c.consents||{};const ok=k=>cs[k]?`<span class="flag f-ok">${fD(cs[k])}</span>`:'<span class="flag f-red">chýba</span>';
  m+=`<h2 class="sec">GDPR a súhlasy</h2><div class="card"><dl class="kv"><dt>Osobné údaje</dt><dd>${ok('data')}</dd><dt>Zdravotné údaje</dt><dd>${ok('health')}</dd><dt>Fotky do karty</dt><dd>${ok('photo')}</dd><dt>Zverejnenie fotiek</dt><dd>${cs.publish?`<span class="flag f-ok">${fD(cs.publish)}</span>`:'<span class="flag f-lac">nesúhlasí</span>'}</dd></dl>
  <div class="row" style="margin-top:14px"><button class="btn soft sm" data-a="consent" data-id="${c.id}">${ic('sign')}${cs.data?'Upraviť súhlas':'Podpísať súhlas'}</button><button class="btn sm" data-a="exportClient" data-id="${c.id}">Export údajov</button><button class="btn danger sm" data-a="delClient" data-id="${c.id}">${ic('trash')}Vymazať úplne</button></div></div>`;
@@ -403,12 +446,14 @@ function intl(p){let d=String(p||'').replace(/[^\d+]/g,'');if(d.startsWith('00')
 function vWrite(){const t=today();const rows=S.clients.map(c=>({c,i:info(c)}));const recent=c=>c.contacted&&dd(t,c.contacted)<5;
  const due=rows.filter(r=>r.i.next&&dd(r.i.next,t)<=3&&!recent(r.c)).sort((a,b)=>a.i.next.localeCompare(b.i.next));
  const debt=rows.filter(r=>r.i.debt>0&&!recent(r.c));
+ const bds=rows.filter(r=>{const n=bdayIn(r.c);return n!==null&&n<=1&&!(r.c.contacted&&r.c.contacted>=addDays(t,-3))});
  const away=rows.filter(r=>!r.i.next&&r.i.last&&dd(t,r.i.last.date)>90&&!recent(r.c));
- const n=due.length+debt.length+away.length;
+ const n=due.length+debt.length+away.length+bds.length;
  const band=`<div class="wrap"><div class="top"><span class="brand">${LOGO} Glossary</span>${hdr()}</div><h1 style="margin-top:12px">Napísať</h1><p class="sub">${n?`${n} ${pl(n,'správa','správy','správ')} čaká na odoslanie`:'Dnes nikomu písať netreba'}</p></div>`;
  const ios=/iPhone|iPad|Macintosh/.test(navigator.userAgent);
  const item=(r,kind,why)=>{const msg=fillTpl(S.set.tpl[kind],r.c,r.i);const ph=intl(r.c.phone);return `<div class="wrow"><div class="spread"><div class="row" style="flex-wrap:nowrap">${avatar(r.c)}<div><b>${esc(r.c.name)}</b><div class="small mut">${why}${r.c.phone?' · '+esc(r.c.phone):' · bez čísla'}</div></div></div></div><div class="msg">${esc(msg)}</div><div class="row">${r.c.phone?`<a class="btn pri sm" href="sms:${esc(ph)}${ios?'&':'?'}body=${encodeURIComponent(msg)}">${ic('msg')}SMS</a><a class="btn soft sm" href="https://wa.me/${esc(ph.replace('+',''))}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">WhatsApp</a>`:''}<button class="btn sm" data-a="copy" data-t="${esc(msg)}">${ic('copy')}Kopírovať</button><button class="btn ghost sm" data-a="contacted" data-id="${r.c.id}">${ic('check')}Hotovo</button></div></div>`};
  let m='';
+ if(bds.length)m+=`<h2 class="sec">Narodeniny</h2><div class="list">${bds.map(r=>item(r,'bday',`narodeniny ${bdTxt(bdayIn(r.c))}`)).join('')}</div>`;
  m+=`<h2 class="sec">Je čas pozvať <small>${due.length||''}</small></h2>`+(due.length?`<div class="list">${due.map(r=>item(r,'remind',r.i.next<t?`mala prísť ${rel(r.i.next)}`:r.i.next===t?'termín je dnes':`termín ${rel(r.i.next)}`)).join('')}</div>`:`<div class="list"><div class="empty">Nikto nemešká ani nemá termín v najbližších 3 dňoch.</div></div>`);
  if(debt.length)m+=`<h2 class="sec">Pripomenúť doplatok</h2><div class="list">${debt.map(r=>item(r,'debt',`dlh ${S.set.discreet?'••••':esc(eur(r.i.debt))}`)).join('')}</div>`;
  if(away.length)m+=`<h2 class="sec">Dlho nebola</h2><div class="list">${away.map(r=>item(r,'miss',`naposledy ${rel(r.i.last.date)}`)).join('')}</div>`;
@@ -418,7 +463,9 @@ function vWrite(){const t=today();const rows=S.clients.map(c=>({c,i:info(c)}));c
 
 function vMore(){const s=S.set,ba=backupAge(),trial=Math.max(0,30-dd(today(),s.trialStart));
  const band=`<div class="wrap"><div class="top"><span class="brand">${LOGO} Glossary</span>${hdr()}</div><h1 style="margin-top:12px">Viac</h1><p class="sub">Profil, záloha, súkromie, predplatné</p></div>`;
- let m=`<div class="card" id="profile"><h3>Môj profil</h3>
+ const L=s.loyalty;
+ let m=`<div class="acts" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button class="btn soft" data-a="goStats">${ic('coin')}Štatistiky</button><button class="btn soft" data-a="goPortfolio">${ic('img')}Portfólio</button></div>
+ <div class="card" id="profile"><h3>Môj profil</h3>
  <label class="lbl" for="s-name">Meno</label><input class="in" id="s-name" data-s="name" value="${esc(s.name)}" placeholder="napr. Silvia">
  <label class="lbl" for="s-salon">Salón alebo značka</label><input class="in" id="s-salon" data-s="salon" value="${esc(s.salon)}" placeholder="napr. Studio Lesk">
  <label class="lbl" for="s-sign">Podpis v správach</label><input class="in" id="s-sign" data-s="sign" value="${esc(s.sign)}" placeholder="napr. Silvia z Studio Lesk">
@@ -428,7 +475,13 @@ function vMore(){const s=S.set,ba=backupAge(),trial=Math.max(0,30-dd(today(),s.t
  m+=`<div class="card"><h3>${ic('shield')}Súkromie a GDPR</h3>
  <label class="chk"><input type="checkbox" data-a="discreet" ${s.discreet?'checked':''}><span><b>Diskrétny režim</b><br><span class="small mut">Skryje alergie, poznámky a sumy, keď klientke ukazuješ fotky. Prepínaš aj okom v hlavičke.</span></span></label>
  <div class="chk" style="border:0"><span style="flex:1"><b>Zámok PIN kódom</b><br><span class="small mut">${s.pinHash?'Zapnutý. Appka sa zamkne po minúte mimo nej.':'Vypnutý. Odporúčam zapnúť, karta obsahuje zdravotné údaje.'}</span></span><button class="btn sm ${s.pinHash?'':'pri'}" data-a="pin">${s.pinHash?'Zmeniť / vypnúť':'Zapnúť'}</button></div>
- <p class="small mut" style="margin-top:6px">Ty si prevádzkovateľka údajov svojich klientok. Glossary nemá server, takže údaje nikam neodchádzajú. Alergie a kontraindikácie sú zdravotné údaje: pred zápisom si od klientky vypýtaj výslovný súhlas (v karte klientky „Podpísať súhlas“). Text súhlasu je vzor, pred ostrým používaním si ho nechaj skontrolovať.</p></div>`;
+ <p class="small mut" style="margin-top:6px">Ty si prevádzkovateľka údajov svojich klientok. Glossary nemá server, takže údaje nikam neodchádzajú. Alergie a kontraindikácie sú zdravotné údaje: pred zápisom si od klientky vypýtaj výslovný súhlas (v karte klientky „Podpísať súhlas“). Text súhlasu je vzor, pred ostrým používaním si ho nechaj skontrolovať.</p>
+ <label class="lbl">Uchovávať údaje od poslednej návštevy</label><div class="chips">${[2,3,5].map(y=>chip('retention',y,y+' '+pl(y,'rok','roky','rokov'),+s.retention===y,'sset')).join('')}</div><p class="hint">Rovnaká doba je v texte súhlasu. Po nej ťa appka upozorní, že treba klientku vymazať.</p></div>`;
+ m+=`<div class="card"><h3>${ic('star')}Vernostná odmena</h3><label class="chk" style="border:0"><input type="checkbox" data-sc="loyalty.on" ${L.on?'checked':''}><span><b>Pripomínať odmenu</b><br><span class="small mut">Keď klientka dosiahne hranicu, na jej karte vyskočí návrh poďakovať jej zľavou.</span></span></label>
+ ${L.on?`<label class="lbl">Kedy</label><div class="chips">${chip('loyalty.mode','visits','Po počte návštev',L.mode==='visits','sset')}${chip('loyalty.mode','spent','Po útrate',L.mode==='spent','sset')}${chip('loyalty.mode','both','Čo príde skôr',L.mode==='both','sset')}</div>
+ <div class="row2">${L.mode!=='spent'?`<div><label class="lbl" for="ly-v">Každá X. návšteva</label><input class="in" type="number" inputmode="numeric" id="ly-v" data-s="loyalty.visits" value="${esc(L.visits)}"></div>`:''}${L.mode!=='visits'?`<div><label class="lbl" for="ly-s">Útrata od poslednej odmeny</label><div class="unit"><input class="in" type="number" inputmode="decimal" id="ly-s" data-s="loyalty.spent" value="${esc(L.spent)}"><span>€</span></div></div>`:''}</div>
+ <label class="lbl" for="ly-z">Výška zľavy</label><div class="row" style="flex-wrap:nowrap"><input class="in" type="number" inputmode="decimal" id="ly-z" data-s="loyalty.value" value="${esc(L.value)}" style="max-width:120px">${chip('loyalty.kind','%','%',L.kind==='%','sset')}${chip('loyalty.kind','€','€',L.kind==='€','sset')}</div>`:''}</div>`;
+ m+=`<div class="card"><h3>Import klientiek</h3><p class="small mut">Prenes si klientky naraz: z Excelu (Súbor → Uložiť ako → CSV), z exportu z Booksy alebo Reservio, alebo z kontaktov v iPhone (súbor .vcf). Duplicitné čísla preskočím.</p><label class="btn sm" style="margin-top:10px;cursor:pointer">Vybrať súbor<input type="file" accept=".csv,.txt,.vcf,text/csv,text/vcard,text/x-vcard" class="vh" id="imp"></label></div>`;
  m+=`<div class="card"><h3>Cenník služieb</h3><p class="small mut">Ponúkne sa pri návšteve aj s cenou a odporúčaným odstupom ďalšieho termínu.</p><button class="btn sm" style="margin-top:10px" data-a="services">Upraviť služby (${s.services.filter(x=>s.fields.includes(x.f)).length})</button></div>`;
  m+=`<div class="card"><h3>Predplatné</h3>${s.license?`<p><span class="flag f-ok">Aktívne</span> <span class="small mut">kód ${esc(s.license)}</span></p>`:`<p class="small">${trial>0?`Skúšobná verzia: ešte <b>${trial} ${pl(trial,'deň','dni','dní')}</b> zadarmo, všetko odomknuté.`:'Skúšobná verzia skončila. Tvoje dáta ostávajú tvoje, export a záloha fungujú vždy.'}</p><div class="meter"><i style="width:${Math.round(trial/30*100)}%"></i></div>`}
  <div class="price"><div><span class="small mut">mesačne</span><b>6,90 €</b></div><div><span class="small mut">ročne, 2 mesiace zadarmo</span><b>59 €</b></div></div>
@@ -437,11 +490,39 @@ function vMore(){const s=S.set,ba=backupAge(),trial=Math.max(0,30-dd(today(),s.t
  m+=`<p class="foot">Glossary 1.0 · offline · bez servera · ${DB.db?'úložisko IndexedDB':'<b style="color:var(--red)">úložisko nedostupné, dáta sa neuložia</b>'}</p>`;
  return{band,main:m}}
 
+const MS=['jan','feb','mar','apr','máj','jún','júl','aug','sep','okt','nov','dec'];
+function vStats(){const per=view.per||'m',t=today(),d=new Date(),disc=S.set.discreet,M=x=>disc?'••••':esc(eur(x));
+ const ym=t.slice(0,7),pm=ymd(new Date(d.getFullYear(),d.getMonth()-1,1)).slice(0,7),y=t.slice(0,4);
+ const inP=ds=>per==='m'?ds.slice(0,7)===ym:per==='pm'?ds.slice(0,7)===pm:per==='y'?ds.slice(0,4)===y:dd(t,ds)<=365&&ds<=t;
+ const vs=S.visits.filter(v=>inP(v.date));const rev=vs.reduce((a,v)=>a+(+v.paid||0),0),avg=vs.length?rev/vs.length:0;
+ const ids=new Set(vs.map(v=>v.clientId));const newC=[...ids].filter(id=>{const a=IX.get(id)||[];return a.length&&inP(a[a.length-1].date)}).length;
+ const ns=S.clients.reduce((a,c)=>a+(c.noShowDates||[]).filter(inP).length,0);
+ const months=[];for(let k=11;k>=0;k--){const md=new Date(d.getFullYear(),d.getMonth()-k,1),key=ymd(md).slice(0,7);months.push({l:MS[md.getMonth()],sum:S.visits.filter(v=>v.date.slice(0,7)===key).reduce((a,v)=>a+(+v.paid||0),0),cur:key===ym})}
+ const mx=Math.max(1,...months.map(x=>x.sum));
+ const sv={};vs.forEach(v=>{const k=v.service||'Iné';sv[k]=sv[k]||{n:0,s:0};sv[k].n++;sv[k].s+=(+v.paid||0)});const top=Object.entries(sv).sort((a,b)=>b[1].s-a[1].s||b[1].n-a[1].n).slice(0,6);const tmx=Math.max(1,...top.map(x=>x[1].s));
+ const withV=S.clients.filter(c=>(IX.get(c.id)||[]).length);const ret=withV.length?Math.round(withV.filter(c=>IX.get(c.id).length>=2).length/withV.length*100):0;
+ let due=0,ok=0;for(const v of S.visits){if(v.next&&v.next<t){due++;if((IX.get(v.clientId)||[]).some(x=>x.date>v.date&&x.date<=addDays(v.next,14)))ok++}}
+ const PER=[['m','Tento mesiac'],['pm','Minulý mesiac'],['y','Tento rok'],['12','12 mesiacov']];
+ const band=`<div class="wrap"><div class="top"><button class="hb" data-a="tab" data-v="more" aria-label="Späť">${ic('back')}</button><span style="margin-right:auto"></span>${hdr()}</div><h1 style="margin-top:8px">Štatistiky</h1><p class="sub">${esc(PER.find(x=>x[0]===per)[1])}</p></div>`;
+ let m=`<div class="fchips">${PER.map(([k,l])=>chip('per',k,l,per===k,'per')).join('')}</div>`;
+ m+=`<div class="money six"><div><b>${M(rev)}</b><span>tržby</span></div><div><b>${vs.length}</b><span>${pl(vs.length,'návšteva','návštevy','návštev')}</span></div><div><b>${M(avg)}</b><span>priemerná útrata</span></div><div><b>${ids.size}</b><span>${pl(ids.size,'klientka','klientky','klientok')}</span></div><div><b>${newC}</b><span>${pl(newC,'nová klientka','nové klientky','nových klientok')}</span></div><div class="${ns?'neg':''}"><b>${ns}×</b><span>neprišla</span></div></div>`;
+ m+=`<div class="card"><h3>Tržby za 12 mesiacov</h3><div class="bars">${months.map(x=>`<div class="${x.cur?'cur':''}" title="${esc(x.l)}: ${disc?'':esc(eur(x.sum))}"><i style="height:${Math.round(x.sum/mx*100)}%"></i><span>${x.l}</span></div>`).join('')}</div></div>`;
+ m+=`<div class="card"><h3>Najlepšie služby</h3>${top.length?top.map(([n,o])=>`<div class="hbar"><div class="spread"><span>${esc(n)} <span class="mut">· ${o.n}×</span></span><b>${M(o.s)}</b></div><div class="tr"><i style="width:${Math.round(o.s/tmx*100)}%"></i></div></div>`).join(''):'<p class="small mut">V tomto období žiadne návštevy.</p>'}</div>`;
+ m+=`<div class="card"><h3>Vernosť klientok</h3><div class="hbar"><div class="spread"><span>Prišli viac ako raz</span><b>${ret} %</b></div><div class="tr"><i style="width:${ret}%"></i></div></div>${due?`<div class="hbar"><div class="spread"><span>Prišli načas (do 2 týždňov od odporúčaného termínu)</span><b>${Math.round(ok/due*100)} %</b></div><div class="tr"><i style="width:${Math.round(ok/due*100)}%"></i></div></div>`:''}<p class="small mut" style="margin-top:8px">Nezaplatené dlhy spolu: <b>${M(stats().debt)}</b></p></div>`;
+ m+=`<p class="foot">Tržby počítajú len to, čo klientky naozaj zaplatili.</p>`;
+ return{band,main:m}}
+function vPortfolio(){const pf=view.pf||'all';const fs=S.set.fields;
+ const vs=S.visits.filter(v=>(v.photos||[]).length&&(pf==='all'||v.field===pf)).sort((a,b)=>b.date.localeCompare(a.date));
+ const n=vs.reduce((a,v)=>a+v.photos.length,0);
+ const band=`<div class="wrap"><div class="top"><button class="hb" data-a="tab" data-v="more" aria-label="Späť">${ic('back')}</button><span style="margin-right:auto"></span>${hdr()}</div><h1 style="margin-top:8px">Portfólio</h1><p class="sub">${n} ${pl(n,'fotka','fotky','fotiek')} tvojej práce</p></div>`;
+ let m=fs.length>1?`<div class="fchips">${[['all','Všetko'],...fs.map(f=>[f,FIELDS[f].l])].map(([k,l])=>chip('pf',k,l,pf===k,'pfol')).join('')}</div>`:'';
+ m+=vs.length?`<div class="pgrid">${vs.map(v=>{const po=[...v.photos].reverse().find(p=>p.kind==='po')||v.photos[0];const both=v.photos.some(p=>p.kind==='pred')&&v.photos.some(p=>p.kind==='po');return `<button data-a="view" data-id="${v.id}" data-p="${po.id}"><img data-ph="${po.id}" alt="">${both?'<em>pred / po</em>':''}<span>${esc(v.service||FIELDS[v.field]?.l||'')}<br>${esc(fDs(v.date))}</span></button>`}).join('')}</div><p class="hint" style="margin-top:10px">Ťukni na fotku. Pri pároch pred a po vytvoríš koláž na Instagram.</p>`:`<div class="list"><div class="empty">Zatiaľ žiadne fotky. Pri návšteve odfoť stav pred a výsledok po.</div></div>`;
+ return{band,main:m}}
 const NAV=[['today','home','Dnes'],['clients','users','Klientky'],['add','plus',''],['write','msg','Napísať'],['more','more','Viac']];
 function render(){const tab=view.tab;let r;
- if(tab==='client')r=vClient(view.client);else r=({today:vToday,clients:vClients,write:vWrite,more:vMore})[tab]();
+ if(tab==='client')r=vClient(view.client);else r=({today:vToday,clients:vClients,write:vWrite,more:vMore,stats:vStats,portfolio:vPortfolio})[tab]();
  $('#band').innerHTML=r.band;$('#main').innerHTML=r.main;
- const cur=view.tab==='client'?'clients':view.tab;
+ const cur=view.tab==='client'?'clients':(view.tab==='stats'||view.tab==='portfolio')?'more':view.tab;
  $('#nav').innerHTML=NAV.map(([k,i,l])=>k==='add'?`<button class="fab" data-a="add" aria-label="Nová návšteva">${ic('plus')}</button>`:`<button class="${cur===k?'on':''}" data-a="tab" data-v="${k}">${ic(i)}${l}</button>`).join('');
  const dock=view.tab==='clients';$('#dock').hidden=!dock;document.body.classList.toggle('has-dock',dock);
  if(dock)renderList();
@@ -451,15 +532,45 @@ async function usage(){try{const e=await navigator.storage.estimate();const el=$
 function go(tab,client){view.tab=tab;view.client=client||null;render();window.scrollTo(0,0)}
 
 /* ---------- sheets ---------- */
-function sPick(){const q=norm(D.q||'');const t=today();const list=S.clients.filter(c=>!q||norm(c.name+' '+c.phone).includes(q)).sort((a,b)=>(info(b).last?.date||'').localeCompare(info(a).last?.date||'')).slice(0,40);
+function sPick(){const q=norm(D.q||'');const t=today();const pf=D.f||'all';const list=S.clients.filter(c=>(!q||norm(c.name+' '+c.phone).includes(q))&&matchF(c,info(c),pf)).sort((a,b)=>(info(b).last?.date||'').localeCompare(info(a).last?.date||'')).slice(0,40);
  return `<div class="sh-head"><button class="ib" data-a="close" aria-label="Zavrieť">${ic('x')}</button><div><small>${D.mode==='today'?'Kto dnes príde?':'Nová návšteva'}</small><h2>${D.mode==='today'?'Pridať na dnes':'Pre ktorú klientku?'}</h2></div></div>
  <label class="search" style="margin:10px 0"><input id="pq" data-pq="1" placeholder="Hľadaj meno…" value="${esc(D.q||'')}" autocomplete="off"></label>
+ <div class="fchips">${FILTERS().map(([k,l])=>chip('f',k,l,pf===k,'pf')).join('')}</div>
  <button class="btn pri" style="width:100%;margin-bottom:10px" data-a="newClient">${ic('plus')}Nová klientka</button>
  <div class="list">${list.map(c=>`<div class="crow" data-a="picked" data-id="${c.id}" role="button" tabindex="0">${avatar(c)}<span class="cmain"><b>${esc(c.name)}</b><small>${info(c).last?esc(info(c).last.service||'')+' · '+rel(info(c).last.date):'bez návštevy'}</small></span>${D.mode==='today'&&c.today===t?'<span class="flag f-ok">dnes</span>':''}</div>`).join('')||'<div class="empty">Nikto nenájdený.</div>'}</div>`}
+function sTime(){const c=byId(D.clientId);const H=['08:00','09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00'];return `<div class="sh-head"><button class="ib" data-a="close" aria-label="Zavrieť">${ic('x')}</button><div><small>Dnes v kresle</small><h2>${esc(c.name)}</h2></div></div>
+ <label class="lbl" for="tt">O koľkej príde?</label><input class="in" type="time" id="tt" data-f="time" value="${esc(D.time)}">
+ <div class="chips" style="margin-top:8px">${H.map(x=>chip('time',x,x.replace(/^0/,''),D.time===x)).join('')}</div>
+ <button class="btn pri big" data-a="saveTime">${ic('chair')}Pridať na dnes${D.time?' o '+esc(D.time.replace(/^0/,'')):''}</button><button class="btn" style="width:100%;margin-top:8px" data-a="saveTimeNo">Bez času</button>`}
+function sRetention(){const list=stale();return `<div class="sh-head"><button class="ib" data-a="close" aria-label="Zavrieť">${ic('x')}</button><div><small>GDPR</small><h2>Dlho neaktívne klientky</h2></div></div>
+ <p class="small mut" style="margin:10px 0">Tieto klientky neboli viac ako ${S.set.retention} ${pl(+S.set.retention,'rok','roky','rokov')}. Tak dlho si podľa súhlasu smieš ich údaje uchovávať. Ak sa klientka vrátila alebo znova podpísala súhlas, zvoľ Ponechať.</p>
+ <div class="list">${list.map(c=>`<div class="wrow"><div class="row" style="flex-wrap:nowrap">${avatar(c)}<div style="flex:1"><b>${esc(c.name)}</b><div class="small mut">naposledy ${esc(fD(lastAct(c)))}</div></div></div><div class="row" style="margin-top:8px"><button class="btn danger sm" data-a="retDel" data-id="${c.id}">${ic('trash')}Vymazať</button><button class="btn sm" data-a="retKeep" data-id="${c.id}">Ponechať ešte rok</button></div></div>`).join('')||'<div class="empty">Všetko v poriadku.</div>'}</div>
+ ${list.length>1?`<button class="btn danger big" data-a="retDelAll">Vymazať všetky (${list.length})</button>`:''}`}
+function sImport(){const r=D.rows;return `<div class="sh-head"><button class="ib" data-a="close" aria-label="Zavrieť">${ic('x')}</button><div><small>Import klientiek</small><h2>${esc(D.file)}</h2></div></div>
+ <div class="money" style="margin-top:12px"><div><b>${D.total}</b><span>v súbore</span></div><div><b>${r.length}</b><span>${pl(r.length,'nová','nové','nových')}</span></div><div><b>${D.total-r.length}</b><span>preskočím</span></div></div>
+ ${r.length?`<div class="list">${r.slice(0,8).map(x=>`<div class="crow" style="cursor:default">${avatar(x)}<span class="cmain"><b>${esc(x.name)}</b><small>${esc(x.phone||'bez telefónu')}${x.bday?' · narodeniny '+esc(fD(x.bday)):''}</small></span></div>`).join('')}${r.length>8?`<div class="empty">a ďalších ${r.length-8}</div>`:''}</div>
+ <label class="lbl">Odbor importovaných klientiek</label><div class="chips">${S.set.fields.map(f=>chip('fields',f,FIELDS[f].l,D.fields.includes(f),'tog')).join('')}</div>
+ <p class="hint">Skôr než zapíšeš alergie a zdravotné údaje, nechaj klientku podpísať súhlas.</p>
+ <button class="btn pri big" data-a="doImport">Importovať ${r.length} ${pl(r.length,'klientku','klientky','klientok')}</button>`:`<p class="empty">Nenašla som žiadne nové klientky. Skontroluj, či má súbor stĺpec s menom.</p>`}`}
+function sOnb(){const st=D.step;const dots=`<div class="steps">${[1,2,3].map(i=>`<i class="${i<=st?'on':''}"></i>`).join('')}</div>`;
+ if(st===1)return `<div class="onb"><div class="lg">${LOGO}</div><h2>Vitaj v Glossary</h2><p>Pamäť tvojho salónu: receptúry, fotky pred a po, alergie a kto má kedy prísť. Všetko len v tvojom telefóne.</p>${dots}</div>
+ <label class="lbl" for="o-name">Ako sa voláš?</label><input class="in" id="o-name" data-f="name" value="${esc(D.name)}" placeholder="napr. Silvia" autocomplete="given-name">
+ <label class="lbl" for="o-salon">Salón alebo značka (nepovinné)</label><input class="in" id="o-salon" data-f="salon" value="${esc(D.salon)}" placeholder="napr. Studio Lesk">
+ <button class="btn pri big" data-a="onbNext">Ďalej</button>`;
+ if(st===2)return `<div class="onb"><h2>Čo robíš?</h2><p>Podľa toho ti ukážem správne políčka pri návšteve. Môžeš vybrať viac.</p>${dots}</div>
+ <div class="chips" style="justify-content:center;margin-top:10px">${Object.keys(FIELDS).map(f=>chip('fields',f,FIELDS[f].who,D.fields.includes(f),'tog')).join('')}</div>
+ <button class="btn pri big" data-a="onbNext" ${D.fields.length?'':'disabled'}>Ďalej</button><button class="btn ghost" style="width:100%;margin-top:8px" data-a="onbBack">Späť</button>`;
+ return `<div class="onb"><h2>Ako začneš?</h2>${dots}</div>
+ <button class="choice" data-a="onbDone" data-v="samples">${ic('star')}<span><b>Pozrieť si ukážky</b><small>Pár vymyslených klientiek, aby si si appku preklikala. Potom ich jedným ťuknutím vymažeš.</small></span></button>
+ <button class="choice" data-a="onbDone" data-v="empty">${ic('plus')}<span><b>Začať naostro</b><small>Prázdna kartotéka, prvú klientku pridáš tlačidlom plus.</small></span></button>
+ <label class="choice">${ic('users')}<span><b>Importovať klientky</b><small>Z Excelu (CSV), Booksy alebo kontaktov v iPhone (.vcf).</small></span><input type="file" accept=".csv,.txt,.vcf,text/csv,text/vcard,text/x-vcard" class="vh" id="imp"></label>
+ <label class="choice">${ic('cloud')}<span><b>Obnoviť zo zálohy</b><small>Máš zálohu z iného telefónu.</small></span><input type="file" accept=".glossary,.json,application/json" class="vh" id="restore"></label>
+ <div class="tip"><b>Dva tipy na začiatok</b><br>1. Pridaj si Glossary na plochu: v Safari Zdieľať → Pridať na plochu.<br>2. Raz týždenne si sprav zálohu v časti Viac. Dáta sú len v tomto telefóne.</div>`}
 
 function sClient(){const c=D;return `<div class="sh-head"><button class="ib" data-a="close" aria-label="Zavrieť">${ic('x')}</button><div><small>${c.isNew?'Nová klientka':'Upraviť kartu'}</small><h2>${esc(c.name||'Klientka')}</h2></div><button class="btn pri" data-a="saveClient">Uložiť</button></div>
  <label class="lbl" for="c-name">Meno a priezvisko</label><input class="in" id="c-name" data-f="name" value="${esc(c.name)}" placeholder="napr. Jana Kováčová" autocomplete="off">
  <div class="row2"><div><label class="lbl" for="c-phone">Telefón</label><input class="in" id="c-phone" data-f="phone" type="tel" inputmode="tel" value="${esc(c.phone)}" placeholder="0900 123 456"></div><div><label class="lbl" for="c-ig">Instagram</label><input class="in" id="c-ig" data-f="ig" value="${esc(c.ig)}" placeholder="@meno" autocapitalize="off"></div></div>
+ <label class="lbl" for="c-bday">Narodeniny</label><input class="in" id="c-bday" type="date" data-f="bday" value="${esc(c.bday||'')}">
  <label class="lbl">Odbor</label><div class="chips">${S.set.fields.map(f=>chip('fields',f,FIELDS[f].l,c.fields.includes(f),'tog')).join('')}</div>
  <label class="lbl" for="c-all">Alergie</label><input class="in" id="c-all" data-f="allergies" value="${esc(c.allergies)}" placeholder="napr. PPD, HEMA, latex, parfum">
  <label class="lbl" for="c-con">Kontraindikácie a lieky</label><input class="in" id="c-con" data-f="contra" value="${esc(c.contra)}" placeholder="napr. tehotenstvo, izotretinoín, ekzém">
@@ -473,6 +584,8 @@ function sVisit(){const f=D,c=byId(f.clientId);if(!c)return '';const fs=cFields(
  const nd=f.nextW?addDays(f.date||today(),f.nextW*7):'';
  return `<div class="sh-head"><button class="ib" data-a="close" aria-label="Zavrieť">${ic('x')}</button><div><small>${f.isNew?(f.repeat?'Ako minule':'Nová návšteva'):'Upraviť návštevu'}</small><h2>${esc(c.name)}</h2></div><button class="btn pri" data-a="saveVisit">Uložiť</button></div>
  ${(c.allergies||c.contra)?`<div class="alerts">${c.allergies?`<b>Pozor, alergia: ${esc(c.allergies)}</b>`:''}${c.contra?`<b>Kontraindikácie: ${esc(c.contra)}</b>`:''}</div>`:''}
+ ${f.isNew&&c.nextNote?`<div class="note" style="margin-top:10px">${ic('edit')}<div><b>Poznámka z minula</b>${esc(c.nextNote)}</div></div>`:''}
+ ${(()=>{const lo=loyalty(c);if(f.reward)return `<div class="reward" style="margin-top:10px;padding:12px 14px"><b style="font-size:16px">Vernostná zľava ${esc(lo?lo.label:'')} uplatnená</b><p style="margin:2px 0 8px">Cena je znížená. Po uložení sa počítadlo odmeny vynuluje.</p><button type="button" class="btn sm" data-a="unReward">Zrušiť zľavu</button></div>`;if(f.isNew&&lo&&lo.due)return `<div class="reward" style="margin-top:10px;padding:12px 14px"><b style="font-size:16px">Nárok na vernostnú zľavu ${esc(lo.label)}</b><p style="margin:2px 0 8px">Vyber najprv službu a cenu, potom ťukni.</p><button type="button" class="btn pri sm" data-a="applyReward">${ic('star')}Uplatniť zľavu</button></div>`;return ''})()}
  ${f.repeat?`<p class="hint" style="margin-top:8px">Receptúra, služba a cena sú skopírované z ${esc(fD(f.repeat))}. Uprav, čo sa zmenilo.</p>`:''}
  <div class="row2"><div><label class="lbl" for="v-date">Dátum</label><input class="in" type="date" id="v-date" data-f="date" value="${esc(f.date)}"></div>${fs.length>1?`<div><label class="lbl">Odbor</label><div class="chips">${fs.map(x=>chip('field',x,FIELDS[x].l,f.field===x)).join('')}</div></div>`:''}</div>
  <label class="lbl">Služba</label><div class="chips">${svcs.map(s=>`<button type="button" class="chip ${f.service===s.n?'on':''}" data-a="svc" data-v="${esc(s.n)}">${esc(s.n)}</button>`).join('')}</div>
@@ -484,6 +597,7 @@ function sVisit(){const f=D,c=byId(f.clientId);if(!c)return '';const fs=cFields(
  ${f.paidMode==='part'?`<label class="lbl" for="v-paid">Zaplatená suma</label><div class="unit"><input class="in" type="number" inputmode="decimal" id="v-paid" data-f="paid" value="${esc(f.paid)}" placeholder="0"><span>€</span></div>`:''}
  <h3 class="secH">Kedy príde znova</h3><div class="chips">${[0,2,3,4,5,6,8,10,12].map(w=>chip('nextW',w,w?w+' týž.':'Neurčené',+f.nextW===w)).join('')}</div>
  ${nd?`<p class="hint">${ic('cal')} ${WD[pd(nd).getDay()]} ${esc(fD(nd))}. Ukáže sa v „Napísať“, keď sa termín priblíži.</p>`:''}
+ <label class="lbl" for="v-next">Na nabudúce (pripne sa navrch karty)</label><input class="in" id="v-next" data-f="nextNote" value="${esc(f.nextNote||'')}" placeholder="napr. skúsiť 8.0 aj na dĺžky">
  <label class="lbl" for="v-notes">Poznámka k návšteve</label><textarea class="in" id="v-notes" data-f="notes" rows="3" placeholder="Čo fungovalo, čo nabudúce inak…">${esc(f.notes)}</textarea>
  <button class="btn pri big" data-a="saveVisit">Uložiť návštevu</button>
  ${f.isNew?'':`<button class="btn danger" style="width:100%;margin-top:10px" data-a="delVisit">${ic('trash')}Vymazať návštevu</button>`}`}
@@ -511,7 +625,7 @@ function photoEd(){return `<div class="ph-grid">${['pred','po'].map(k=>`<div><di
 function sConsent(){const c=byId(D.clientId),s=S.set,who=esc(s.salon||s.name||'poskytovateľka služieb');
  return `<div class="sh-head"><button class="ib" data-a="close" aria-label="Zavrieť">${ic('x')}</button><div><small>Súhlas klientky</small><h2>${esc(c.name)}</h2></div><button class="btn pri" data-a="saveConsent">Uložiť</button></div>
  <p class="consent-txt" style="margin:10px 0">Podaj telefón klientke. Nech si prečíta a zaškrtne, s čím súhlasí. Súhlas môže kedykoľvek odvolať.</p>
- <label class="chk"><input type="checkbox" data-c="data" ${D.data?'checked':''}><span>Súhlasím, aby ${who} uchovávala moje meno, kontakt a záznamy o službách (receptúry, použité materiály, fotky výsledku) na účel poskytovania služieb, najdlhšie 3 roky od poslednej návštevy.</span></label>
+ <label class="chk"><input type="checkbox" data-c="data" ${D.data?'checked':''}><span>Súhlasím, aby ${who} uchovávala moje meno, kontakt a záznamy o službách (receptúry, použité materiály, fotky výsledku) na účel poskytovania služieb, najdlhšie ${S.set.retention} ${pl(+S.set.retention,'rok','roky','rokov')} od poslednej návštevy.</span></label>
  <label class="chk"><input type="checkbox" data-c="health" ${D.health?'checked':''}><span><b>Výslovne súhlasím</b> so spracovaním údajov o mojom zdraví (alergie, kontraindikácie, citlivosť pokožky) na účel bezpečného poskytnutia služby.</span></label>
  <label class="chk"><input type="checkbox" data-c="photo" ${D.photo?'checked':''}><span>Súhlasím s fotografovaním výsledku práce do mojej karty.</span></label>
  <label class="chk"><input type="checkbox" data-c="publish" ${D.publish?'checked':''}><span>Súhlasím so zverejnením fotiek výsledku na sociálnych sieťach (bez tváre a mena).</span></label>
@@ -531,6 +645,7 @@ function sTpl(){return `<div class="sh-head"><button class="ib" data-a="close" a
  <p class="hint" style="margin-top:8px">Značky: {meno} krstné meno klientky, {sluzba} posledná služba, {dlh} suma doplatku, {podpis} tvoj podpis.</p>
  <label class="lbl" for="t1">Pozvanie na termín</label><textarea class="in" id="t1" data-f="remind" rows="3">${esc(D.remind)}</textarea>
  <label class="lbl" for="t2">Doplatok</label><textarea class="in" id="t2" data-f="debt" rows="3">${esc(D.debt)}</textarea>
+ <label class="lbl" for="t4">Narodeniny</label><textarea class="in" id="t4" data-f="bday" rows="3">${esc(D.bday)}</textarea>
  <label class="lbl" for="t3">Dlho nebola</label><textarea class="in" id="t3" data-f="miss" rows="3">${esc(D.miss)}</textarea>
  <button class="btn ghost sm" style="margin-top:10px" data-a="tplReset">Vrátiť pôvodné</button>
  <button class="btn pri big" data-a="saveTpl">Uložiť šablóny</button>`}
@@ -609,7 +724,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Da
 function visitDraft(c,from){const field=from?.field&&cFields(c).includes(from.field)?from.field:cFields(c)[0]||'hair';let nextW=0;
  if(from){nextW=from.next?Math.max(0,Math.round(dd(from.next,from.date)/7)):0}
  return{isNew:true,vid:uid(),clientId:c.id,date:today(),field,service:from?.service||'',recipe:from?Object.assign(defRecipe(field),clone(from.recipe||{})):defRecipe(field),notes:'',price:from?.price??'',paidMode:'full',paid:'',nextW,photos:[],removed:[],repeat:from?from.date:'',created:Date.now()}}
-function clientDraft(c){return c?Object.assign({isNew:false,fields:[]},clone(c)):{isNew:true,id:uid(),name:'',phone:'',ig:'',fields:S.set.fields.length===1?[...S.set.fields]:[],allergies:'',contra:'',patch:'',profile:'',notes:'',vip:false,noShow:0,consents:{},created:Date.now()}}
+function clientDraft(c){return c?Object.assign({isNew:false,fields:[]},clone(c)):{isNew:true,id:uid(),name:'',phone:'',ig:'',bday:'',nextNote:'',rewards:[],fields:S.set.fields.length===1?[...S.set.fields]:[],allergies:'',contra:'',patch:'',profile:'',notes:'',vip:false,noShow:0,consents:{},created:Date.now()}}
 
 const A={
  tab:el=>go(el.dataset.v),
@@ -617,7 +732,7 @@ const A={
  back:()=>go('clients'),
  add:()=>{if(view.tab==='client'&&byId(view.client))return A.visit({dataset:{id:view.client}});openSheet(sPick,{mode:'visit',q:''})},
  pickToday:()=>openSheet(sPick,{mode:'today',q:''}),
- picked:async el=>{const c=byId(el.dataset.id);if(D.mode==='today'){c.today=c.today===today()?'':today();await putClient(c);renderSheet();render();toast(c.today?`${first(c.name)} je na dnes`:'Odobraté z dneška')}else{openSheet(sVisit,visitDraft(c))}},
+ picked:async el=>{const c=byId(el.dataset.id);if(D.mode==='today'){if(c.today===today()){c.today='';c.todayTime='';await putClient(c);renderSheet();render();toast('Odobraté z dneška')}else openSheet(sTime,{clientId:c.id,time:''})}else{openSheet(sVisit,visitDraft(c))}},
  visit:el=>{const c=byId(el.dataset.id);openSheet(sVisit,visitDraft(c))},
  repeat:el=>{const c=byId(el.dataset.id);const l=info(c).last;if(!l)return;openSheet(sVisit,visitDraft(c,l))},
  editVisit:el=>{const v=S.visits.find(x=>x.id===el.dataset.id);if(!v)return;const price=+v.price||0,paid=+v.paid||0;
@@ -634,7 +749,8 @@ const A={
   for(const p of f.photos)if(p.isNew){await DB.put('photos',{id:p.id,visitId:f.vid,kind:p.kind,blob:p.blob,thumb:p.thumb,created:Date.now()})}
   for(const id of f.removed){await DB.del('photos',id);uncache(id)}
   const r=clone(f.recipe);if(r.parts)r.parts=r.parts.filter(x=>x.shade||x.g);
-  await putVisit({id:f.vid,clientId:f.clientId,date:f.date,field:f.field,service:f.service,recipe:r,notes:f.notes,price,paid,next:f.nextW?addDays(f.date,f.nextW*7):'',photos:f.photos.map(p=>({id:p.id,kind:p.kind})),created:f.created||Date.now()});
+  await putVisit({id:f.vid,clientId:f.clientId,date:f.date,field:f.field,service:f.service,recipe:r,notes:f.notes,price,paid,next:f.nextW?addDays(f.date,f.nextW*7):'',photos:f.photos.map(p=>({id:p.id,kind:p.kind})),reward:!!f.reward,created:f.created||Date.now()});
+  {const c=byId(f.clientId);let ch=false;if(f.reward&&f.isNew){c.rewards=[...(c.rewards||[]),{date:f.date}];ch=true}if((f.nextNote||'').trim()!==(f.isNew?'':(c.nextNote||''))&&(f.nextNote||'').trim()){c.nextNote=f.nextNote.trim();ch=true}if(ch)await putClient(c)}
   const cid=f.clientId;closeSheet();persist();go('client',cid);toast('Návšteva uložená')},
  delVisit:async()=>{if(!await ask('Vymazať návštevu?','Vymaže sa aj receptúra a fotky tejto návštevy.','Vymazať',true))return;const cid=D.clientId;await delVisit(D.vid);closeSheet();go('client',cid);toast('Návšteva vymazaná')},
  newClient:()=>openSheet(sClient,clientDraft()),
@@ -642,7 +758,7 @@ const A={
  tog:el=>{const v=el.dataset.v;D.fields=D.fields.includes(v)?D.fields.filter(x=>x!==v):[...D.fields,v];renderSheet()},
  patchToday:()=>{D.patch=today();renderSheet()},
  saveClient:async()=>{const c=D;if(!c.name.trim()){toast('Napíš meno klientky');$('#c-name')?.focus();return}const isNew=c.isNew;delete c.isNew;c.name=c.name.trim();await putClient(c);closeSheet();persist();go('client',c.id);toast(isNew?'Klientka pridaná':'Uložené')},
- toggleToday:async el=>{const c=byId(el.dataset.id);c.today=c.today===today()?'':today();await putClient(c);render();toast(c.today?'Pridané na dnes':'Odobraté z dneška')},
+ toggleToday:async el=>{const c=byId(el.dataset.id);if(c.today===today()){c.today='';c.todayTime='';await putClient(c);render();toast('Odobraté z dneška')}else openSheet(sTime,{clientId:c.id,time:''})},
  payAll:async el=>{const c=byId(el.dataset.id);if(!await ask('Doplatila všetko?',`Označím dlh ${eur(info(c).debt)} ako zaplatený.`,'Áno, doplatila'))return;for(const v of info(c).vs)if((+v.paid||0)<(+v.price||0)){v.paid=+v.price;await putVisit(v)}render();toast('Dlh vyrovnaný')},
  noShow:async el=>{const c=byId(el.dataset.id);c.noShow=(c.noShow||0)+1;c.noShowDates=[...(c.noShowDates||[]),today()];await putClient(c);render();toast(`Zapísané: ${c.noShow}× neprišla`)},
  noShowUndo:async el=>{const c=byId(el.dataset.id);c.noShow=Math.max(0,(c.noShow||0)-1);(c.noShowDates||[]).pop();await putClient(c);render()},
@@ -669,7 +785,7 @@ const A={
  contacted:async el=>{const c=byId(el.dataset.id);c.contacted=today();await putClient(c);render();toast(`${first(c.name)}: napísané`)},
  tpl:()=>openSheet(sTpl,clone(S.set.tpl)),
  tplReset:()=>{Object.assign(D,clone(DEF_TPL));renderSheet()},
- saveTpl:async()=>{S.set.tpl={remind:D.remind,debt:D.debt,miss:D.miss};await saveSet();closeSheet();render();toast('Šablóny uložené')},
+ saveTpl:async()=>{S.set.tpl={remind:D.remind,debt:D.debt,miss:D.miss,bday:D.bday};await saveSet();closeSheet();render();toast('Šablóny uložené')},
  services:()=>openSheet(sServices,{list:clone(S.set.services)}),
  addSvc:el=>{D.list.push({f:el.dataset.v,n:'',p:0,w:0});renderSheet()},
  delSvc:el=>{D.list.splice(+el.dataset.i,1);renderSheet()},
@@ -688,22 +804,60 @@ const A={
  clearSamples:async()=>{if(!await ask('Vymazať ukážky?','Vymažem vymyslené ukážkové klientky. Tvoje vlastné ostanú.','Vymazať ukážky',true))return;for(const c of S.clients.filter(x=>x.sample))await delClient(c.id);S.set.welcome=false;await saveSet();render();toast('Ukážky vymazané, môžeš začať naostro')},
  loadSamples:async()=>{await seed();S.set.welcome=true;await saveSet();go('today');toast('Ukážkové klientky nahraté')},
  wipe:async()=>{if(!await ask('Vymazať úplne všetko?','Klientky, návštevy, fotky aj nastavenia. Bez zálohy sa to nedá vrátiť.','Vymazať všetko',true))return;for(const s of ST)await DB.clear(s);PC.clear();S={clients:[],visits:[],set:defSet()};S.set.welcome=false;await saveSet();reindex();go('today');toast('Všetko vymazané')},
- close:()=>closeSheet()};
+ close:()=>closeSheet(),
+ pf:el=>{D.f=el.dataset.v;renderSheet()},
+ saveTime:async()=>{const c=byId(D.clientId);c.today=today();c.todayTime=D.time||'';await putClient(c);closeSheet();render();toast(`${first(c.name)} je na dnes${c.todayTime?' o '+c.todayTime.replace(/^0/,''):''}`)},
+ saveTimeNo:()=>{D.time='';A.saveTime()},
+ noteDone:async el=>{const c=byId(el.dataset.id);c.nextNote='';await putClient(c);render();toast('Poznámka splnená')},
+ visitReward:el=>{const c=byId(el.dataset.id);const l=info(c).last;openSheet(sVisit,visitDraft(c,l||undefined));if(l)D.repeat=l.date},
+ rewardGiven:async el=>{const c=byId(el.dataset.id);c.rewards=[...(c.rewards||[]),{date:today()}];await putClient(c);render();toast('Odmena zapísaná, počítadlo ide od nuly')},
+ applyReward:()=>{const L=S.set.loyalty;const p=+D.price||0;if(!p){toast('Najprv vyber službu alebo zadaj cenu');return}D.origPrice=D.price;D.price=L.kind==='%'?Math.round(p*(1-(+L.value||0)/100)*100)/100:Math.max(0,p-(+L.value||0));D.priceTouched=true;D.reward=true;renderSheet()},
+ unReward:()=>{if(D.origPrice!==undefined)D.price=D.origPrice;D.reward=false;renderSheet()},
+ goStats:()=>go('stats'),goPortfolio:()=>go('portfolio'),
+ per:el=>{view.per=el.dataset.v;render()},
+ pfol:el=>{view.pf=el.dataset.v;render()},
+ sset:async el=>{let v=el.dataset.v;const p=el.dataset.f;if(p==='retention')v=+v;setPath(S.set,p,v);await saveSet();render()},
+ retention:()=>openSheet(sRetention,{}),
+ retDel:async el=>{const c=byId(el.dataset.id);if(!await ask(`Vymazať ${c.name}?`,'Natrvalo vymažem kartu, návštevy aj fotky.','Vymazať',true))return;await delClient(c.id);stale().length?renderSheet():closeSheet();render();toast('Vymazané')},
+ retKeep:async el=>{const c=byId(el.dataset.id);c.keepUntil=addDays(today(),365);await putClient(c);stale().length?renderSheet():closeSheet();render()},
+ retDelAll:async()=>{const l=stale();if(!await ask(`Vymazať ${l.length} klientok?`,'Natrvalo vymažem ich karty, návštevy aj fotky.','Vymazať všetky',true))return;for(const c of l)await delClient(c.id);closeSheet();render();toast('Vymazané')},
+ doImport:async()=>{const t=Date.now();let k=0;for(const x of D.rows){await putClient(Object.assign(clientDraft(),{isNew:undefined,name:x.name,phone:x.phone,bday:x.bday||'',notes:[x.notes,x.email?'E-mail: '+x.email:''].filter(Boolean).join('\n'),fields:[...D.fields],created:t+k++}))}for(const c of S.clients)delete c.isNew;const n=D.rows.length;closeSheet();go('clients');toast(`Importovaných ${n} ${pl(n,'klientka','klientky','klientok')}`)},
+ onbNext:()=>{if(D.step===2&&!D.fields.length)return;D.step++;renderSheet()},
+ onbBack:()=>{D.step--;renderSheet()},
+ onbDone:async el=>{await finishOnb(el.dataset.v)}};
+async function finishOnb(mode){const o=D;S.set.name=(o.name||'').trim();S.set.salon=(o.salon||'').trim();if(o.fields.length)S.set.fields=Object.keys(FIELDS).filter(f=>o.fields.includes(f));S.set.onboarded=true;S.set.welcome=mode==='samples';await saveSet();closeSheet();if(mode==='samples')await seed();go('today');if(mode!=='samples'&&mode!=='silent')toast('Pekný štart! Prvú klientku pridáš tlačidlom plus.')}
+const toISO=v=>{v=String(v||'').trim();let m=v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return `${m[1]}-${pad(+m[2])}-${pad(+m[3])}`;m=v.match(/^(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})/);if(m)return `${m[3]}-${pad(+m[2])}-${pad(+m[1])}`;m=v.match(/^(\d{4})(\d{2})(\d{2})$/);if(m)return `${m[1]}-${m[2]}-${m[3]}`;return ''};
+function parseCsv(txt){txt=txt.replace(/^\uFEFF/,'');const fl=txt.split(/\r?\n/)[0]||'';const sep=fl.includes('\t')?'\t':((fl.match(/;/g)||[]).length>(fl.match(/,/g)||[]).length?';':',');const rows=[];let row=[],cur='',q=false;
+ for(let i=0;i<txt.length;i++){const ch=txt[i];if(q){if(ch==='"'){if(txt[i+1]==='"'){cur+='"';i++}else q=false}else cur+=ch}else if(ch==='"')q=true;else if(ch===sep){row.push(cur);cur=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&txt[i+1]==='\n')i++;row.push(cur);cur='';if(row.some(x=>x.trim()))rows.push(row);row=[]}else cur+=ch}
+ row.push(cur);if(row.some(x=>x.trim()))rows.push(row);if(!rows.length)return[];
+ const h=rows[0].map(x=>norm(x).trim());const find=keys=>h.findIndex(x=>keys.some(k=>x===k));const has=keys=>h.findIndex(x=>keys.some(k=>x.includes(k)));
+ let iF=find(['first name','krstne meno','meno','jmeno','first','firstname','given name']),iL=find(['last name','priezvisko','prijmeni','last','lastname','surname','family name']),iN=find(['meno a priezvisko','cele meno','name','full name','klientka','klient','zakaznik','zakaznicka','jmeno a prijmeni','display name']);
+ if(iN<0&&iF<0)iN=has(['meno','name','klient','zakazn','jmeno']);if(iN>=0&&(iN===iF||iN===iL))iN=-1;
+ const iP=has(['telefon','phone','mobil','tel','cislo']),iE=has(['mail']),iB=has(['narodenin','birth','narozenin','datum narod']),iNo=has(['poznam','note']);
+ const hdr=[iN,iF,iL,iP].some(i=>i>=0);let data=hdr?rows.slice(1):rows;let N=iN,P=iP;if(!hdr){N=0;P=1}
+ return data.map(r=>{const g=i=>i>=0?String(r[i]||'').trim():'';return{name:(g(N)||[g(iF),g(iL)].filter(Boolean).join(' ')).replace(/\s+/g,' '),phone:g(P),email:g(iE),bday:toISO(g(iB)),notes:g(iNo)}}).filter(r=>r.name)}
+function parseVcf(txt){const out=[];txt=txt.replace(/\r?\n[ \t]/g,'');for(const b of txt.split(/BEGIN:VCARD/i).slice(1)){const L=b.split(/\r?\n/);const get=k=>{const l=L.find(x=>new RegExp('^(item\\d+\\.)?'+k+'[;:]','i').test(x));return l?l.slice(l.indexOf(':')+1).trim():''};let name=get('FN');if(!name){const n=get('N').split(';');name=[n[1],n[0]].filter(Boolean).join(' ')}name=name.replace(/\\,/g,',').replace(/\\;/g,';').trim();if(name)out.push({name,phone:get('TEL'),email:get('EMAIL'),bday:toISO(get('BDAY')),notes:''})}return out}
+async function importFile(file){const txt=await file.text();const rows=/\.vcf$/i.test(file.name)||/BEGIN:VCARD/i.test(txt.slice(0,200))?parseVcf(txt):parseCsv(txt);
+ const ph=new Set(S.clients.map(c=>String(c.phone||'').replace(/\D/g,'').slice(-9)).filter(x=>x.length>=6)),nm=new Set(S.clients.map(c=>norm(c.name)));const seen=new Set();
+ const fresh=rows.filter(r=>{const p=String(r.phone||'').replace(/\D/g,'').slice(-9),k=p.length>=6?'p'+p:'n'+norm(r.name);if(seen.has(k))return false;seen.add(k);return !(p.length>=6&&ph.has(p))&&!nm.has(norm(r.name))});
+ openSheet(sImport,{file:file.name,total:rows.length,rows:fresh,fields:S.set.fields.length===1?[...S.set.fields]:[]})}
 
 document.addEventListener('click',e=>{if(locked)return;const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a;if(!A[a])return;if(el.tagName==='INPUT'&&el.type==='checkbox'&&a==='discreet'){A.discreet();return}if(el.tagName!=='A'&&el.tagName!=='INPUT')e.preventDefault();A[a](el)});
-document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button][data-a]')){e.preventDefault();A[e.target.dataset.a](e.target)}if(e.key==='Escape'){if(!$('#viewer').hidden)A.vclose();else if(!$('#sheet').hidden)closeSheet()}});
-$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button][data-a]')){e.preventDefault();A[e.target.dataset.a](e.target)}if(e.key==='Escape'){if(!$('#viewer').hidden)A.vclose();else if(!$('#sheet').hidden&&curSheet!==sOnb)closeSheet()}});
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet'&&curSheet!==sOnb)closeSheet()});
 document.addEventListener('input',e=>{const t=e.target;
  if(t.dataset.f&&D){let v=t.value;if(t.type==='number')v=v===''?'':v;setPath(D,t.dataset.f,v);if(t.dataset.f==='price')D.priceTouched=true;if(t.dataset.f==='date'&&curSheet===sVisit)renderSheetSoft()}
  if(t.dataset.pq){D.q=t.value;const pos=t.selectionStart;renderSheet();const n=$('#pq');n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}
- if(t.dataset.s){S.set[t.dataset.s]=t.value;clearTimeout(t._t);t._t=setTimeout(saveSet,400)}
+ if(t.dataset.s){setPath(S.set,t.dataset.s,t.type==='number'?(t.value===''?'':+t.value):t.value);clearTimeout(t._t);t._t=setTimeout(saveSet,400)}
  if(t.id==='q')renderList()});
 let softT;function renderSheetSoft(){clearTimeout(softT);softT=setTimeout(()=>{const a=document.activeElement?.id;renderSheet();if(a)$('#'+a)?.focus()},350)}
 document.addEventListener('change',async e=>{const t=e.target;
  if(t.dataset.c&&D){setPath(D,t.dataset.c,t.checked)}
  if(t.classList.contains('ph-in')&&D){const k=t.dataset.k;const files=[...t.files];t.value='';toast(files.length>1?`Spracúvam ${files.length} fotky…`:'Spracúvam fotku…');
   for(const file of files){try{const blob=await compress(file,1600,.82),thumb=await compress(file,420,.75);D.photos.push({id:uid(),kind:k,blob,thumb,url:URL.createObjectURL(thumb),isNew:true})}catch(_){toast('Túto fotku sa nepodarilo načítať')}}renderSheet()}
- if(t.id==='restore'&&t.files[0]){const file=t.files[0];t.value='';try{const obj=JSON.parse(await file.text());if(obj.enc){pendingRestore=obj;openSheet(sRestorePw,{pw:''});setTimeout(()=>$('#rpw')?.focus(),50)}else{if(await restoreFrom(obj)){go('today');toast('Záloha obnovená')}}}catch(_){toast('Toto nie je platná záloha Glossary')}}});
+ if(t.dataset.sc){setPath(S.set,t.dataset.sc,t.checked);await saveSet();render()}
+ if(t.id==='imp'&&t.files[0]){const file=t.files[0];t.value='';try{if(curSheet===sOnb)await finishOnb('silent');await importFile(file)}catch(_){toast('Súbor sa nepodarilo prečítať')}}
+ if(t.id==='restore'&&t.files[0]){const file=t.files[0];t.value='';const wasOnb=curSheet===sOnb;try{const obj=JSON.parse(await file.text());if(obj.enc){pendingRestore=obj;openSheet(sRestorePw,{pw:''});setTimeout(()=>$('#rpw')?.focus(),50)}else{if(await restoreFrom(obj)){if(wasOnb)closeSheet();go('today');toast('Záloha obnovená')}}}catch(_){toast('Toto nie je platná záloha Glossary')}}});
 
 /* ---------- sample data ---------- */
 async function fakePhoto(kind,variant){const W=600,H=800,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
@@ -715,15 +869,18 @@ async function fakePhoto(kind,variant){const W=600,H=800,cv=document.createEleme
 async function seed(){const t=today(),d=n=>addDays(t,-n);const C=[],V=[];
  const mk=(o)=>{const c=Object.assign({id:uid(),phone:'',ig:'',fields:[],allergies:'',contra:'',patch:'',profile:'',notes:'',vip:false,noShow:0,consents:{},created:Date.now(),sample:true},o);C.push(c);return c};
  const vis=(c,o)=>{const v=Object.assign({id:uid(),clientId:c.id,notes:'',photos:[],created:Date.now()-V.length,sample:true},o);V.push(v);return v};
- const jana=mk({name:'Jana Kováčová',phone:'0900 555 101',fields:['hair'],patch:d(130),profile:'Jemné vlasy, asi 30 % šedín, nemá rada teplé tóny',notes:'Pije kávu s mliekom. V marci ide na dovolenku do Chorvátska.',consents:{data:d(80),health:d(80),photo:d(80),publish:''}});
+ const bdIn=n=>{const x=pd(addDays(t,n));return `1990-${pad(x.getMonth()+1)}-${pad(x.getDate())}`};
+ const jana=mk({name:'Jana Kováčová',phone:'0900 555 101',fields:['hair'],bday:bdIn(3),nextNote:'Skúsiť 8.0 aj na dĺžky, chce o tón svetlejšie',patch:d(130),profile:'Jemné vlasy, asi 30 % šedín, nemá rada teplé tóny',notes:'Pije kávu s mliekom. V marci ide na dovolenku do Chorvátska.',consents:{data:d(80),health:d(80),photo:d(80),publish:''}});
  vis(jana,{date:d(80),field:'hair',service:'Farbenie celej hlavy',recipe:{brand:"L'Oréal Majirel",parts:[{shade:'7.1',g:'60'}],ox:'6',ratio:'1:1,5',time:'35',zone:'Celá hlava',extra:''},price:60,paid:60,next:d(38),notes:'Šediny na temene chytali slabšie, nabudúce pridať 8.0.'});
  const jv=vis(jana,{date:d(38),field:'hair',service:'Farbenie odrastov',recipe:{brand:"L'Oréal Majirel",parts:[{shade:'7.1',g:'30'},{shade:'8.0',g:'30'}],ox:'6',ratio:'1:1,5',time:'35',zone:'Odrasty',extra:'Dĺžky len 10 min na konci, Olaplex č. 1'},price:45,paid:45,next:d(3),notes:'Spokojná, presne tento odtieň chce aj nabudúce.'});
  const petra=mk({name:'Petra Horváthová',phone:'0900 555 102',ig:'@petra.h',fields:['nails'],allergies:'Citlivosť na HEMA, iba HEMA-free materiály',consents:{data:d(20),health:d(20),photo:d(20),publish:d(20)}});
  vis(petra,{date:d(41),field:'nails',service:'Nový set',recipe:{system:'Gél',shape:'Mandľa',length:'Stredné',colors:'Nude č. 03, french',materials:'HEMA-free báza',repair:false},price:45,paid:45,next:d(20)});
  const pv=vis(petra,{date:d(20),field:'nails',service:'Doplnenie gél',recipe:{system:'Gél',shape:'Mandľa',length:'Stredné',colors:'Červená č. 12 Cherry, lesklý top',materials:'HEMA-free báza a top',repair:false},price:35,paid:25,next:addDays(t,1),notes:'Doplatí 10 € nabudúce.'});
- const lucia=mk({name:'Lucia Nováková',phone:'0900 555 103',fields:['skin'],contra:'Tehotná (2. trimester), žiadne chemické peelingy',patch:d(42),today:t,consents:{data:d(42),health:d(42),photo:'',publish:''}});
+ const lucia=mk({name:'Lucia Nováková',phone:'0900 555 103',todayTime:'14:30',fields:['skin'],contra:'Tehotná (2. trimester), žiadne chemické peelingy',patch:d(42),today:t,consents:{data:d(42),health:d(42),photo:'',publish:''}});
  vis(lucia,{date:d(42),field:'skin',service:'Laminácia obočia',recipe:{skin:'Citlivá',products:'Laminácia: krok 1 8 min, krok 2 6 min, farba hnedá 3 min',reaction:'bez reakcie',home:'48 h nemočiť obočie'},price:30,paid:30,next:t});
- const maria=mk({name:'Mária Šimková',phone:'0900 555 104',fields:['hair'],vip:true,today:t,patch:d(60),profile:'Hrubé, husté vlasy, rada chladné blond',consents:{data:d(56),health:d(56),photo:d(56),publish:''}});
+ const maria=mk({name:'Mária Šimková',phone:'0900 555 104',fields:['hair'],todayTime:'10:00',bday:bdIn(0),vip:true,today:t,patch:d(60),profile:'Hrubé, husté vlasy, rada chladné blond',consents:{data:d(56),health:d(56),photo:d(56),publish:''}});
+ vis(maria,{date:d(190),field:'hair',service:'Melír / balayage',recipe:{brand:'Schwarzkopf Igora',parts:[{shade:'Blondme zosvetľovač',g:'40'}],ox:'9',ratio:'1:2',time:'45',zone:'Melír',extra:''},price:110,paid:110,next:d(120)});
+ vis(maria,{date:d(120),field:'hair',service:'Melír / balayage',recipe:{brand:'Schwarzkopf Igora',parts:[{shade:'Blondme zosvetľovač',g:'40'}],ox:'9',ratio:'1:2',time:'45',zone:'Melír',extra:'Toner 9.5-1'},price:110,paid:110,next:d(56)});
  vis(maria,{date:d(56),field:'hair',service:'Melír / balayage',recipe:{brand:'Schwarzkopf Igora',parts:[{shade:'Blondme zosvetľovač',g:'40'}],ox:'9',ratio:'1:2',time:'45',zone:'Melír',extra:'Toner 9.5-1 + 1,9 %, 20 min'},price:110,paid:110,next:addDays(t,14)});
  const simona=mk({name:'Simona Bartošová',phone:'0900 555 105',fields:['nails'],noShow:2,noShowDates:[d(60),d(14)],consents:{data:d(90),health:'',photo:'',publish:''}});
  vis(simona,{date:d(35),field:'nails',service:'Gél lak',recipe:{system:'Gél lak',shape:'Oválny',length:'Krátke',colors:'Mliečna ružová',materials:'',repair:false},price:25,paid:0,next:d(14)});
@@ -736,9 +893,9 @@ async function seed(){const t=today(),d=n=>addDays(t,-n);const C=[],V=[];
  S.clients.push(...C);S.visits.push(...V);reindex()}
 
 /* ---------- boot ---------- */
-async function load(){S.clients=await DB.all('clients');S.visits=await DB.all('visits');const m=await DB.get('meta','settings');S.set=Object.assign(defSet(),m||{});S.set.tpl=Object.assign(clone(DEF_TPL),S.set.tpl||{});reindex();return !!m}
+async function load(){S.clients=await DB.all('clients');S.visits=await DB.all('visits');const m=await DB.get('meta','settings');S.set=Object.assign(defSet(),m||{});S.set.tpl=Object.assign(clone(DEF_TPL),S.set.tpl||{});S.set.loyalty=Object.assign(defSet().loyalty,S.set.loyalty||{});if(m&&m.onboarded===undefined)S.set.onboarded=true;reindex();return !!m}
 async function start(){try{if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
- await DB.open();const had=await load();if(!had){await saveSet();await seed()}render();if(S.set.pinHash)showLock()}
+ await DB.open();const had=await load();if(!had)await saveSet();render();if(!S.set.onboarded)openSheet(sOnb,{step:1,name:S.set.name,salon:S.set.salon,fields:[]});if(S.set.pinHash)showLock()}
 start().catch(e=>{$('#main').innerHTML=`<div class="alertbar"><div><b>Glossary sa nepodarilo spustiť</b>${esc(e.message)}</div></div>`});
 }
 </script>
