@@ -119,3 +119,12 @@ Nové údaje: workHoursMonth, showWorkHours, wishPauseHours, autoCapture, notBou
 - Obsahové prečistenie:
   - Domov: Zostatok a Koniec mesiaca sú pod „Detaily“, logo z karty preč.
   - Prehľad: tlačidlo Týždeň preč (je v menu); TOP kategórie, zmeny, prečo míňam, vývoj a inflácia sú pod „Ďalšie analýzy“; skóre ukazuje 1 tip.
+
+=== v25 ===
+- Tmavý režim: vedľajšie tlačidlá a motívy majú tmavé pozadie (premenné --btnBg/--btnBg2), opravené kontrasty štítkov, menu, story a sprievodcu.
+- „Nekúpené = zarobené (tzv. girl math 😛)“.
+- Výzvy:
+  - 48 výziev (12 sezónnych). Každý nový mesiac appka vyberie 5: 1–2 sezónne, zvyšok rotuje bez opakovania z minulého mesiaca.
+  - Ostatné sú v knižnici, mimosezónne sa v nej neukazujú.
+  - Existujúce mesiace ostali bez zmeny.
+- Profil › Dáta › Začať odznova: vymaže výdavky, wishlist, výzvy, výlety, Istotu, Pár a odznaky. Kategórie a nastavenia ostanú. Predtým sa uloží automatická záloha.
