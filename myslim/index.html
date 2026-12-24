@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="sk"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hádaj, na čo myslím</title>
+<meta name="claude:search" content="Slovenská denná hra pre jedného hráča. Postava odkrýva svoje myšlienky jednu po druhej a hráč píše, na čo myslí. Každý deň tri nové postavy, tréning, archív, štatistiky a zdieľanie výsledku. Farebné kreslené postavičky s myšlienkovými bublinami; hádanka v štýle denných hier ako Wordle.">
+<meta name="description" content="Čítaj myšlienky a uhádni, na čo postava myslí. Každý deň tri nové hádanky v slovenčine.">
+<meta property="og:title" content="Hádaj, na čo myslím">
+<meta property="og:description" content="Každý deň tri postavy a ich myšlienky. Na čo myslia?">
+<meta name="theme-color" content="#ffc93c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Na čo myslím">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--field:light-dark(#ffc93c,#4a3600);--ink:light-dark(#22163a,#fff6e4);--paper:light-dark(#fff,#2a2140);--page:light-dark(#fff,#1a1329);--soft:light-dark(#f1ecf9,#33294c);--mute:light-dark(#62577a,#c0b5d6);--btn:light-dark(#22163a,#fff6e4);--btnt:light-dark(#fff,#22163a);--hit:light-dark(#0a7a52,#6fe0b0);--miss:light-dark(#c3203f,#ff9aa9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:500 17px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Baloo 2",Nunito,system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.cta{background:var(--btn);color:var(--btnt);font-weight:800;font-size:18px;border-radius:999px;padding:12px 28px;min-height:54px}
+.cta:hover{filter:brightness(1.15)}.cta:active{transform:translateY(2px)}
+.sec{background:var(--soft);color:var(--ink);font-weight:800;border-radius:999px;padding:10px 20px}
+.sec:hover{filter:brightness(.96)}
+.wrap{width:100%;max-width:1040px;margin-inline:auto;padding-inline:max(16px,4vw)}
+.mute{color:var(--mute)}
+svg{display:block;max-width:100%}
+
+/* úvod */
+.hero{background:var(--field);overflow:hidden}
+.hero .wrap{display:grid;justify-items:center;text-align:center;padding-top:clamp(20px,4vh,44px)}
+.hero h1{font-size:clamp(40px,9vw,68px);margin-block:6px 10px}
+.hero p{max-width:34ch;font-weight:700}
+.hero .cta{margin-top:20px}
+.under{font-size:15px;margin-top:10px;font-weight:700}
+.crowd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:760px;margin-top:18px;align-items:end}
+.crowd>div{position:relative;padding-top:54px}
+.crowd svg{width:100%}
+.puff{position:absolute;top:0;left:50%;translate:-50% 0;background:var(--paper);border-radius:999px;padding:6px 16px;font:800 20px/1.3 "Baloo 2",Nunito,sans-serif;white-space:nowrap}
+.puff::after{content:"";position:absolute;bottom:-12px;left:44%;width:9px;height:9px;border-radius:50%;background:var(--paper)}
+.band{padding-block:clamp(28px,5vw,52px)}
+.band h2{font-size:32px;margin-bottom:14px}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.nums b{display:block;font:800 clamp(32px,8vw,52px)/1 "Baloo 2",Nunito,sans-serif}
+.nums span{font-size:14px;line-height:1.2;display:block;color:var(--mute)}
+.how{background:var(--field)}
+.how ol{margin:0;padding:0;list-style:none;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.how b{font:800 22px/1.15 "Baloo 2",Nunito,sans-serif;display:block;margin-bottom:4px}
+.pts{display:flex;gap:6px;margin-top:24px;align-items:end;max-width:520px}
+.pts div{flex:1;background:var(--paper);border-radius:14px 14px 0 0;font-weight:800;text-align:center;padding-top:6px;font-size:15px}
+.list{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+.row{display:flex;align-items:center;gap:12px;text-align:left;background:var(--soft);border-radius:18px;padding:0 16px 0 8px;overflow:hidden;min-height:76px;width:100%}
+.row:hover{filter:brightness(.97)}
+.row svg{width:76px;flex:none;align-self:end}
+.row span{flex:1;font-weight:800;line-height:1.2}
+.row small{display:block;font-weight:500;color:var(--mute);font-size:14px;margin-top:2px}
+.row em{font-style:normal;font-weight:800;color:var(--hit);white-space:nowrap;font-size:15px}
+footer{padding-block:24px 40px;font-size:14px;color:var(--mute)}
+footer button{text-decoration:underline;padding:0;font-weight:700}
+
+/* hra */
+.play{min-height:100%;background:var(--field);display:flex;flex-direction:column;transition:background .3s}
+.top{display:flex;align-items:center;gap:12px;padding-block:8px}
+.top button{font-weight:800;padding:0 10px 0 0}
+.steps{display:flex;gap:7px;flex:1;justify-content:center}
+.steps i{width:30px;height:9px;border-radius:9px;background:color-mix(in srgb,var(--ink) 22%,transparent)}
+.steps i.on{background:var(--ink)}
+.top b{min-width:58px;text-align:right}
+.stage{flex:1;display:grid;grid-template-rows:auto 1fr auto auto;align-content:start}
+.who{text-align:center}
+.who h2{font-size:clamp(26px,6.5vw,38px)}
+.who p{font-weight:700}
+.thoughts{list-style:none;margin:12px auto 0;padding:0;display:flex;flex-direction:column;justify-content:flex-end;gap:7px;width:100%;max-width:540px}
+.thoughts li{background:var(--paper);border-radius:24px;padding:10px 18px;width:fit-content;max-width:94%;line-height:1.3}
+.thoughts li:nth-child(even){align-self:flex-end}
+.thoughts li:last-child{font-weight:800;font-size:19px;animation:pop .35s cubic-bezier(.3,1.6,.6,1)}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+.guy{position:relative;width:min(54vw,250px);margin:26px auto 0}
+.guy::before,.guy::after{content:"";position:absolute;border-radius:50%;background:var(--paper)}
+.guy::before{width:18px;height:18px;top:-18px;left:58%}
+.guy::after{width:10px;height:10px;top:3px;left:55%}
+.desk{background:var(--page);padding-block:14px 18px}
+.desk form{display:flex;gap:8px;max-width:540px;margin-inline:auto}
+.desk input{flex:1;border:2px solid var(--ink);border-radius:999px;background:var(--paper);padding:10px 18px;min-height:54px;font-size:17px;font-weight:700}
+.desk input::placeholder{color:var(--mute);font-weight:500}
+.desk .cta{padding-inline:20px}
+.msg{min-height:26px;text-align:center;font-weight:800;margin-top:8px}
+.msg.miss{color:var(--miss)}.msg.hit{color:var(--hit)}
+.more{display:block;margin:2px auto 0;font-weight:700;text-decoration:underline;padding-inline:14px}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-7px)}60%{transform:translateX(7px)}}
+.reveal{text-align:center;max-width:540px;margin-inline:auto}
+.reveal h3{font-size:clamp(28px,7vw,38px);margin-block:2px 6px}
+.reveal .cta{margin-top:14px}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+@keyframes blink{0%,95%,100%{transform:scaleY(1)}97.5%{transform:scaleY(.08)}}
+
+/* výsledok */
+.score{font-size:clamp(76px,22vw,132px)}
+.sum{display:grid;gap:10px;margin-top:22px;width:100%;max-width:620px;padding-bottom:36px}
+.sum .row{background:var(--paper)}
+.sum .row:hover{filter:none}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.hero .acts .cta{margin:0}
+.acts .sec{min-height:54px;background:var(--paper)}
+#copybox{width:100%;max-width:420px;margin-top:12px;border-radius:14px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);padding:12px;font:16px/1.4 Nunito,sans-serif}
+dialog{border:0;border-radius:26px;background:var(--paper);color:var(--ink);padding:26px;max-width:min(420px,calc(100vw - 32px))}
+dialog::backdrop{background:#150c2899}
+dialog h2{font-size:28px;margin-bottom:8px}
+dialog div{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(min-width:820px){
+ .stage{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:auto 1fr auto;column-gap:36px}
+ .who{grid-column:1/-1}
+ .guy{grid-column:1;grid-row:2;width:min(100%,370px);align-self:end}
+ .guy::before{left:86%;top:20px;width:24px;height:24px}.guy::after{left:78%;top:52px;width:14px;height:14px}
+ .thoughts{grid-column:2;grid-row:2;align-self:center;justify-content:center;margin:12px 0 28px;gap:10px}
+}
+@media(max-width:480px){.nums{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
+@media(max-height:760px) and (max-width:819px){.guy{width:min(40vw,170px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="app"></div>
+<dialog id="ask" aria-labelledby="askh"><h2 id="askh">Vymazať všetko?</h2><p>Zmažú sa výsledky, séria aj štatistiky v tomto zariadení. Nedá sa to vrátiť.</p><div><button class="cta" id="askyes">Vymazať</button><button class="sec" id="askno">Nechať</button></div></dialog>
+<script src="hadanky.js"></script>
+<script src="hra.js"></script>
+</body></html>
