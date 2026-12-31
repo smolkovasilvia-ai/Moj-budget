@@ -139,3 +139,14 @@ Nové údaje: workHoursMonth, showWorkHours, wishPauseHours, autoCapture, notBou
 === v28 ===
 - Podržaním prsta na fixnom výdavku sa dá upraviť jeho suma len pre zobrazený mesiac (uložené v months[mesiac].fixAmt). Ďalší mesiac platí znova prednastavená suma. Upravené položky majú značku ✎.
 - Text „Čaká na odloženie“ je teraz „Čaká na odloženie / zaplatenie“.
+
+=== v29 ===
+- Fixné výdavky majú 3 druhy (c.bucket): spent = 🔁 automatická platba, pay = ✅ platba s checkboxom a dňom splatnosti (c.due), saved = 🐷 odkladanie.
+- Pri prvom spustení sa Sociálka a Zdravotka preklopia na „pay“ (s.mig29).
+- Nezaplatené platby sú rezervované v pending(); po zaplatení sa rátajú do minutých.
+- Pripomienky platieb: karta „Na zaplatenie“ 3 dni pred splatnosťou a po nej. Export do kalendára (.ics, mesačne, upozornenie deň vopred a v deň splatnosti).
+- Nový mesačný box: názov mesiaca, „Na míňanie ti ostáva“ (variabilné limity mínus minuté), odporúčaný denný výdavok dailyRec(), Príjem/Fixné/Odložené, čakajúce položky.
+- V Detailoch je rozdelenie príjmu v %. Minulé mesiace ukazujú „Ušetrené v [mesiaci]“.
+- Percentá variabilných kategórií na dlaždiciach a v správe kategórií.
+- Odhad dôvodu nákupu (moodGuess) podľa histórie (s.moodMem), poznámky, kategórie a času; nový dôvod 🎀 Darček; prepínač s.autoMood. Opravený výber dôvodu, ktorý sa predtým neukladal.
+- Odstránená „Budúca ty“ (o 10 rokov). Pri sume ostal len „≈ X h práce“.
