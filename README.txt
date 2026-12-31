@@ -1,0 +1,134 @@
+WORK QUEEN (predtým Work Bitch)
+WORK BITCH v15 FINAL — TRAVEL HUB
+
+Nahraj všetkých 7 súborov priamo do koreňa GitHub repozitára a nahraď nimi staré.
+
+Novinky v15:
+- Travel Hub: aktívne, plánované a archivované výlety
+- aktívny Travel Mode sa ovláda cez ✈️ pill vpravo hore
+- upravenie, ukončenie, reaktivácia a bezpečné vymazanie výletu
+- archivované výlety sú defaultne iba na čítanie
+- všetky travel výdavky sa dajú znovu otvoriť, upraviť a uložiť
+- tvoje travel výdavky sa obojsmerne synchronizujú s bežným budgetom
+- partnerove travel výdavky nikdy nevstupujú do tvojho budgetu
+- nové grafické vyrovnanie spoločných výdavkov Ty vs. Partner
+- svetlozelený stĺpec = menej zaplatené, svetločervený = viac zaplatené
+- presné sumy, rozdiel, 50:50 podiel a finálna suma na vyrovnanie
+- prepínač Spoločné / Všetky travel výdavky
+- Travel Wrapped a Travel Excel/PDF report
+- Travel tagy sa pri archivácii prestanú ponúkať pri novom výdavku, história zostáva
+
+Dáta ostávajú v rovnakom localStorage (mb-v8). Existujúce travel dáta sa pri načítaní migrujú.
+
+v15.1 — opravy (dáta ostávajú v mb-v8, formát sa nemení):
+- import JSON zálohy spustí migrácie a appku znovu načíta
+- tlačidlo „Predvolený“ pri príjme funguje
+- ochrana pri plnom úložisku (najprv sa uvoľnia staré zálohy, potom upozornenie)
+- skryté fixné kategórie sa nezapočítavajú
+- ťuknutie na kategóriu otvorí detail, dlhé podržanie ju upraví
+- úprava / zmazanie prepojeného výdavku sa prejaví aj vo výlete
+- apostrof v tagoch a poznámkach už nerozbije tlačidlá
+- graf funguje aj na starších iPhonoch, opravené preklepy a PDF šablóna
+- Under Control = celkové variabilné výdavky pod súčtom limitov
+
+v15.2:
+- automatické zálohy sú v samostatnom kľúči mb-v8-snapshots, hlavné dáta sa ukladajú vždy prvé
+- import zálohy sa dá vrátiť cez Posledné zálohy
+- ročný PDF a Excel report so súhrnom za celý rok a prehľadom po mesiacoch
+- reporty ukazujú sumy aj pri zapnutom Privacy mode
+- CSV: fixné a odložené položky, podkategória, mood, výlet; oddeľovač ; a desatinná čiarka
+
+Detská appka „Mami, nudím sa!“ je v priečinku mami/.
+
+v16 — nový vzhľad (všetky funkcie a dáta zachované, kľúč mb-v8 bez zmeny):
+- nové spodné menu: Domov · Prehľad · + · Ciele · Profil
+- Domov: „Dnes môžeš minúť“, kategórie ako dlaždice s krúžkami, fixné výdavky zbalené, séria dní bez výdavku
+- nový výdavok: veľká suma, kategórie ako ikony, detaily pod „Viac možností“
+- Prehľad: kompaktné záložky, „Vedela si, že…“ karty
+- Ciele: Wishlist, Výzvy (vyzdvihnutie XP jedným ťuknutím) a Výlety na jednom mieste
+- Profil: nastavenia rozdelené do podstránok
+
+v17 — chytré funkcie (Profil → Chytré funkcie):
+- Koľko hodín práce to stojí: pri novom výdavku a vo Wishliste
+- Zapisovanie platieb Apple Pay: Skratky skopírujú sumu a obchod, v appke „📋 Vložiť platbu zo schránky“;
+  v Safari funguje aj odkaz ?amount=12.50&merchant=Lidl
+- Pauza pred kúpou (predvolene 48 h) a počítadlo „Nekúpené = zarobené“
+- Wrapped ako obrázok 9:16 na Instagram (Prehľad → Wrapped → Zdieľať)
+Nové údaje: workHoursMonth, showWorkHours, wishPauseHours, autoCapture, notBought; existujúce dáta bez zmeny.
+
+=== v18 ===
+- Nové logo Money Ring (logo.svg, icon-192/512.png).
+- Prehľad: skóre Finančného zdravia 0–100 (sporenie, rozpočet, vankúš, dlhy, predplatné) s tipmi.
+- Ciele > 🛡️ Istota:
+  - Finančný vankúš (na koľko mesiacov vydržíš bez príjmu).
+  - Predplatné radar (automatická detekcia, upozornenie pred platbou a koncom skúšobnej verzie, zrušenie = ročná úspora do počítadla).
+  - Dlhy (deň finančnej slobody, snehová guľa/lavína, extra splátka a ušetrené úroky).
+- Domov: 🛑 SOS nákup (30 s dýchanie, hodiny práce, hodnota o 10 rokov, nekúpim/wishlist/kúpim), odpočet do výplaty, upozornenia na predplatné.
+- Pri zadávaní výdavku: „Budúca ty“ – hodnota sumy o 10 rokov pri 7 %.
+- Profil > Chytré funkcie: deň výplaty, zapnutie Budúcej ty.
+- Nové údaje: subs, subIgnore, debts, debtExtra, debtMethod, cushion, payday, showFuture (kľúč mb-v8 nezmenený).
+
+=== v19 ===
+- Ciele > 💑 Pár: spoločný rozpočet pre pár.
+  - Kto platil, pomer (aj podľa príjmov), kto komu dlží, vyrovnanie.
+  - Synchronizácia cez kód v správe, bez servera. Zlúčenie podľa id, novšia zmena vyhráva.
+- Prehľad: 📸 zdieľanie skóre ako obrázok 1080×1920 (bez súm).
+- Prehľad: 📈 Moja inflácia (posledné 3 mesiace vs. pred rokom alebo predošlý štvrťrok; kategórie aj opakované nákupy).
+- 🗓️ Týždenné zhrnutie: automaticky v prvý deň nového týždňa (vypínateľné v Chytrých funkciách), aj tlačidlo v Prehľade.
+- Nové údaje: couple, weeklyAuto, lastWeekly (kľúč mb-v8 nezmenený).
+
+=== v20 ===
+- Nový Domov: osobný pozdrav podľa dennej doby a dňa (výplata, piatok, pondelok, koniec mesiaca). Na meno sa ťukne.
+- Stories ako na Instagrame: Dnes, Týždeň, Skóre, Výzvy, Wishlist, Istota, Pár, SOS.
+- „Dnes“ = celoobrazovkový príbeh: citát, tip dňa, tvoj deň, tvoj cieľ.
+- Citát dňa podľa tónu (Sweet/Boss/Bitch) – ďalší citát, poslať kamoške.
+- Preteky s mesiacom: koľko mesiaca ubehlo vs. koľko rozpočtu je minuté, s vtipným komentárom.
+- Hlavný údaj na Domove je pomenovaný podľa tónu.
+- Nové údaje: userName, storySeen (kľúč mb-v8 nezmenený).
+
+=== v21 ===
+- Bočné menu (☰ vľavo hore):
+  - SOS nákup a Dnešná dávka.
+  - Prehľad (Súhrn, Kalendár, Výdavky, Tagy, Wrapped, Týždeň).
+  - Ciele, Istota, Pár.
+  - Všetky stránky Profilu.
+- Čistejší Domov:
+  - Pozdrav s jedným krúžkom „Dnes“; rad stories je presunutý do menu.
+  - Kompaktný citát, skrytá textová hláška v hlavnej karte.
+  - Výplata ako čip, preteky s mesiacom s krátkym štítkom.
+
+=== v22 ===
+- Premenované na Work Queen: názov na ploche, manifest, hlavička, PDF, obrázky na zdieľanie, súbory exportu.
+- Ikony premenované na icon-queen-192/512.png, aby si ich telefóny načítali nanovo. Cache SW: work-queen-v24.
+- Údaje ostávajú v mb-v8, nič sa nestratí.
+
+=== v23 ===
+- Úvodný sprievodca pre nových používateľov.
+  - Kroky: meno, príjem, výplata, tón, kategórie, pravidelné platby.
+  - Existujúcim používateľom s dátami sa nezobrazí. Dá sa spustiť znova v Chytrých funkciách.
+- Pripomienka zálohy raz za 7 dní na Domove. Zálohovať = zdieľanie súboru (iCloud/Súbory), inak stiahnutie.
+- Domov: Príjem/Minuté/Odložené sa rozbalí ťuknutím.
+- Odznaky (18) v Profile a v menu. Za 3/6/10 odznakov sa odomknú motívy Levanduľa, Champagne, Cherry.
+- Výzva s kamoškami: rebríček dní bez míňania cez kód v správe (bez servera).
+- privacy.html: pracovná verzia zásad ochrany súkromia, odkaz v Profil › Súkromie.
+
+=== v24 (návrh, zatiaľ len vo vývojovej vetve) ===
+- Jemné doladenie pôvodného vzhľadu:
+  - rámiky kariet, nadpis „Tvoj mesiac“, štítok „Citát dňa“;
+  - zaoblené prepínače, matná horná a spodná lišta, viac miesta medzi sekciami.
+- Obsahové prečistenie:
+  - Domov: Zostatok a Koniec mesiaca sú pod „Detaily“, logo z karty preč.
+  - Prehľad: tlačidlo Týždeň preč (je v menu); TOP kategórie, zmeny, prečo míňam, vývoj a inflácia sú pod „Ďalšie analýzy“; skóre ukazuje 1 tip.
+
+=== v25 ===
+- Tmavý režim: vedľajšie tlačidlá a motívy majú tmavé pozadie (premenné --btnBg/--btnBg2), opravené kontrasty štítkov, menu, story a sprievodcu.
+- „Nekúpené = zarobené (tzv. girl math 😛)“.
+- Výzvy:
+  - 48 výziev (12 sezónnych). Každý nový mesiac appka vyberie 5: 1–2 sezónne, zvyšok rotuje bez opakovania z minulého mesiaca.
+  - Ostatné sú v knižnici, mimosezónne sa v nej neukazujú.
+  - Existujúce mesiace ostali bez zmeny.
+- Profil › Dáta › Začať odznova: vymaže výdavky, wishlist, výzvy, výlety, Istotu, Pár a odznaky. Kategórie a nastavenia ostanú. Predtým sa uloží automatická záloha.
+
+=== v26 ===
+- Prednastavené kategórie pre nové používateľky sú všeobecné (fixné 0 €, variabilné orientačné limity) a predvolený príjem je 1500 €.
+- Uložené údaje existujúcich používateliek sa nemenia.
