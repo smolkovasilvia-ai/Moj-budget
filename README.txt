@@ -132,3 +132,10 @@ Nové údaje: workHoursMonth, showWorkHours, wishPauseHours, autoCapture, notBou
 === v26 ===
 - Prednastavené kategórie pre nové používateľky sú všeobecné (fixné 0 €, variabilné orientačné limity) a predvolený príjem je 1500 €.
 - Uložené údaje existujúcich používateliek sa nemenia.
+
+=== v27 ===
+- Pri každej kategórii v Profil › Rozpočet a kategórie je tlačidlo 🗑. Kategóriu s výdavkami ide zmazať s presunom výdavkov do inej kategórie, alebo ju len skryť. Pred zmazaním sa robí záloha.
+
+=== v28 ===
+- Podržaním prsta na fixnom výdavku sa dá upraviť jeho suma len pre zobrazený mesiac (uložené v months[mesiac].fixAmt). Ďalší mesiac platí znova prednastavená suma. Upravené položky majú značku ✎.
+- Text „Čaká na odloženie“ je teraz „Čaká na odloženie / zaplatenie“.
