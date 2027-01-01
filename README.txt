@@ -150,3 +150,11 @@ Nové údaje: workHoursMonth, showWorkHours, wishPauseHours, autoCapture, notBou
 - Percentá variabilných kategórií na dlaždiciach a v správe kategórií.
 - Odhad dôvodu nákupu (moodGuess) podľa histórie (s.moodMem), poznámky, kategórie a času; nový dôvod 🎀 Darček; prepínač s.autoMood. Opravený výber dôvodu, ktorý sa predtým neukladal.
 - Odstránená „Budúca ty“ (o 10 rokov). Pri sume ostal len „≈ X h práce“.
+
+=== v31 ===
+- Rozpočtové obdobie (s.periodMode 'cal'|'pay', s.payday): od výplaty do výplaty, napríklad 15. 1. – 14. 2. = „Január 2027“. Kľúč obdobia je mesiac, v ktorom prišla výplata. Pri výplate 29.–31. sa v kratšom mesiaci začne posledným dňom. Pri zmene sa výdavky preradia podľa dátumu (rebucket) a pred tým sa uloží záloha.
+- K(d) je keyOf obdobia. Aktuálne zobrazené obdobie je cur (1. deň mesiaca obdobia). Dni obdobia dávajú pDay/pDate/pIdx/periodLen.
+- Variabilné výdavky (s.varMode 'eur'|'pct'): pri percentách L(c) = voľný cash × c.pct / súčet. Pri pridaní alebo zmene percent sa ostatné pomerne upravia.
+- Príjem: úprava len pre obdobie alebo natrvalo. Jednorazové príjmy months[k].extra: dest spend, free alebo save.
+- Jednotný formulár kategórie catForm (nová aj upravovaná).
+- Text na Domove „Do najbližšej výplaty ti ostáva“ (pri kalendárnom mesiaci „Do konca mesiaca ti ostáva“).
