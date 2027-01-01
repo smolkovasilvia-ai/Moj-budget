@@ -158,3 +158,16 @@ Nové údaje: workHoursMonth, showWorkHours, wishPauseHours, autoCapture, notBou
 - Príjem: úprava len pre obdobie alebo natrvalo. Jednorazové príjmy months[k].extra: dest spend, free alebo save.
 - Jednotný formulár kategórie catForm (nová aj upravovaná).
 - Text na Domove „Do najbližšej výplaty ti ostáva“ (pri kalendárnom mesiaci „Do konca mesiaca ti ostáva“).
+
+=== v32 ===
+- Kasičky: priebežný zostatok každej odkladacej položky (potBal). Tvoria ho počiatočný stav, odškrtnuté mesiace, jednorazové príjmy do kasičky a vklady/výbery (s.potTx). Kasičky môžu mať cieľ a termín.
+- Pri odškrtnutí Zaplatené/Odložené sa appka pýta na skutočnú sumu (uloží sa ako suma len pre to obdobie). Dá sa vypnúť: s.confirmAmt.
+- Kontrola účtu: porovná očakávaný a skutočný stav bežného účtu (months[k].acct). Automatické platby s dňom splatnosti sa rátajú až po splatnosti. Na Domove pripomína raz týždenne.
+- Po uložení výdavku sa ukáže, koľko v kategórii ostáva alebo o koľko je prekročená.
+- Návrhy limitov z priemeru posledných 3 období (v Prehľade › Obdobie a vo formulári kategórie).
+- Percentuálny režim: strop na míňanie (s.pctCap). Zvyšok ide do automatickej kasičky 🤖 Auto-sporenie (kategória s auto:true).
+- Večerná pripomienka do kalendára (.ics, denne).
+- Prehľad › Obdobie: súhrn obdobia, kategórie oproti minulému obdobiu, fixné, kasičky.
+- Hravá zóna (bočné menu): stories, level, preteky, odznaky, výzvy, kamošky a pár (beta). Z Domova zmizli stories a preteky.
+- Moja inflácia odstránená.
+- Na Domove je tlačidlo „Vložiť platbu z Apple Pay“ (schránka zo Skratiek).
