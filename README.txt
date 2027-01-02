@@ -195,3 +195,6 @@ Nové údaje: workHoursMonth, showWorkHours, wishPauseHours, autoCapture, notBou
 - Pri „Nakúpené“ sa nákup rozdelí na Potraviny a Drogériu podľa odhadu; odškrtnuté položky idú preč, ostatné ostávajú.
 - Testy: t19 (nákupný zoznam, ručné prepočty), t20 (náhodné dáta, 6 nastavení, kontrola všetkých bilancií).
 - v35b: návrhy pri písaní ponúkajú aj tvoje vlastné položky (⭐, s.shopHist). Bežné veci sú prvé (POP), pri 2–3 písmenách sa hľadá len od začiatku slova, dlhé názvy sa zalamujú. Test t21 píše na iPhone klávesnici (40 kontrol).
+
+=== v36 ===
+- Návrhy pri písaní sa učia od každej používateľky zvlášť (s.shopFreq v jej telefóne): čo kupuje často a nedávno, ide dopredu. Staré nákupy sa postupne zabúdajú (polčas 60 dní). Test t22.
