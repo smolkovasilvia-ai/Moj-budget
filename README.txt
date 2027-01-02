@@ -194,3 +194,4 @@ Nové údaje: workHoursMonth, showWorkHours, wishPauseHours, autoCapture, notBou
 - Výber obchodu (Tesco +6 %, Billa +12 %, COOP/večierka +18 %), vlastné ceny sa pamätajú (s.shopMem), odhady sa učia z bločkov (s.shopRatio).
 - Pri „Nakúpené“ sa nákup rozdelí na Potraviny a Drogériu podľa odhadu; odškrtnuté položky idú preč, ostatné ostávajú.
 - Testy: t19 (nákupný zoznam, ručné prepočty), t20 (náhodné dáta, 6 nastavení, kontrola všetkých bilancií).
+- v35b: návrhy pri písaní ponúkajú aj tvoje vlastné položky (⭐, s.shopHist). Bežné veci sú prvé (POP), pri 2–3 písmenách sa hľadá len od začiatku slova, dlhé názvy sa zalamujú. Test t21 píše na iPhone klávesnici (40 kontrol).
