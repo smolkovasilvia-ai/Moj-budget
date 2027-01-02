@@ -171,3 +171,11 @@ Nové údaje: workHoursMonth, showWorkHours, wishPauseHours, autoCapture, notBou
 - Hravá zóna (bočné menu): stories, level, preteky, odznaky, výzvy, kamošky a pár (beta). Z Domova zmizli stories a preteky.
 - Moja inflácia odstránená.
 - Na Domove je tlačidlo „Vložiť platbu z Apple Pay“ (schránka zo Skratiek).
+
+=== v33 (zo simulácie 6 týždňov používania) ===
+- Domov ukazuje reálny zostatok: menšie z (limity − minuté) a (príjem − fixné − odložené − minuté). Keď sú limity vyššie než voľné peniaze, zobrazí sa upozornenie a tlačidlo „Zladiť limity“ (fitLimits).
+- Vyrovnanie minulého obdobia (carryHTML): mínus pokryť z kasičky (najviac jej zostatok, zvyšok sa odpočíta), odpočítať z tohto obdobia, alebo ignorovať. Prebytok: do kasičky alebo k míňaniu.
+- Presun peňazí medzi kategóriami len pre toto obdobie (M().varAdj), tlačidlo v detaile kategórie.
+- Peňažná akadémia: 15 krátkych lekcií s vlastnými číslami, lekcia týždňa na Domove, s.learn.
+- Orientačné limity pre 1 osobu vo formulári kategórie (BENCH).
+- Opravy: odhad konca obdobia (projection) – bez dvojitého rátania odloženého, s prihliadnutím na plán na začiatku obdobia; vankúš ráta aj kasičku Rezerva (alebo kasičky označené ako vankúš); kontrola účtu ráta výbery a vklady kasičiek; porovnanie v Prehľade › Obdobie k rovnakému dňu minulého obdobia; príjem z úvodného sprievodcu sa zapíše aj do už vytvorených mesiacov.
