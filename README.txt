@@ -179,3 +179,11 @@ Nové údaje: workHoursMonth, showWorkHours, wishPauseHours, autoCapture, notBou
 - Peňažná akadémia: 15 krátkych lekcií s vlastnými číslami, lekcia týždňa na Domove, s.learn.
 - Orientačné limity pre 1 osobu vo formulári kategórie (BENCH).
 - Opravy: odhad konca obdobia (projection) – bez dvojitého rátania odloženého, s prihliadnutím na plán na začiatku obdobia; vankúš ráta aj kasičku Rezerva (alebo kasičky označené ako vankúš); kontrola účtu ráta výbery a vklady kasičiek; porovnanie v Prehľade › Obdobie k rovnakému dňu minulého obdobia; príjem z úvodného sprievodcu sa zapíše aj do už vytvorených mesiacov.
+
+=== v34 ===
+- Ročné výdavky (openSeason): Vianoce, dovolenka, auto, oslavy, poplatky → kasičky s mesačnou sumou. Ponúkne sa po úvodnom sprievodcovi, v Kasičkách a v menu.
+- Zapísať jedným ťuknutím (frequentExp): opakované výdavky za 75 dní. Pri rovnakej sume sa zapíšu hneď (s tlačidlom Späť), pri rôznej sa otvorí formulár.
+- Nákupný zoznam (s.shop, s.shopMem): odhad ceny, porovnanie so zostatkom v Potravinách, „Nakúpené“ → výdavok.
+- Číslo na ikone appky (s.badgeOn, Badging API): koľko môžeš dnes minúť.
+- Zhrnutie obdobia (openRecap, s.recapSeen): karta na Domove po skončení obdobia, 3 tipy, zdieľanie.
+- Import výpisu z banky (CSV): nájde nezapísané výdavky (duplicitu určuje rovnaká suma ±3 dni), fixné platby preskočí a kategóriu odhadne podľa obchodníka.
