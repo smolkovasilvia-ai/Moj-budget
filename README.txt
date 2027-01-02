@@ -198,3 +198,7 @@ Nové údaje: workHoursMonth, showWorkHours, wishPauseHours, autoCapture, notBou
 
 === v36 ===
 - Návrhy pri písaní sa učia od každej používateľky zvlášť (s.shopFreq v jej telefóne): čo kupuje často a nedávno, ide dopredu. Staré nákupy sa postupne zabúdajú (polčas 60 dní). Test t22.
+
+=== v37 ===
+- Spoľahlivá aktualizácia: sw.js načítava index.html s cache:'no-cache', registrácia s updateViaCache:'none'. Pri návrate appky z pozadia sa kontroluje nová verzia a po prepnutí sa stránka sama obnoví s hláškou „Appka aktualizovaná“.
+- Profil › Dáta: tlačidlo „Skontrolovať aktualizáciu“ (APP_VER). Test t23.
