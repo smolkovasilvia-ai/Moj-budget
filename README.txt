@@ -187,3 +187,10 @@ Nové údaje: workHoursMonth, showWorkHours, wishPauseHours, autoCapture, notBou
 - Číslo na ikone appky (s.badgeOn, Badging API): koľko môžeš dnes minúť.
 - Zhrnutie obdobia (openRecap, s.recapSeen): karta na Domove po skončení obdobia, 3 tipy, zdieľanie.
 - Import výpisu z banky (CSV): nájde nezapísané výdavky (duplicitu určuje rovnaká suma ±3 dni), fixné platby preskočí a kategóriu odhadne podľa obchodníka.
+
+=== v35 ===
+- Nákupný zoznam s cenníkom PRICES: ~150 položiek potravín a drogérie, orientačné bežné ceny v SR (úroveň Lidl/Kaufland). Cenu mlieka, masla, vajec, chleba, kuracích pŕs a zemiakov podložili slovenské zdroje z 2026, ostatné sú odborný odhad.
+- Rozumie množstvám: „2x mlieko“, „10 rožkov“, „zemiaky 2 kg“, „šunka 20 dkg“, „3 banány“ (prepočet na kg), „20 vajec“ (2 balenia).
+- Výber obchodu (Tesco +6 %, Billa +12 %, COOP/večierka +18 %), vlastné ceny sa pamätajú (s.shopMem), odhady sa učia z bločkov (s.shopRatio).
+- Pri „Nakúpené“ sa nákup rozdelí na Potraviny a Drogériu podľa odhadu; odškrtnuté položky idú preč, ostatné ostávajú.
+- Testy: t19 (nákupný zoznam, ručné prepočty), t20 (náhodné dáta, 6 nastavení, kontrola všetkých bilancií).
